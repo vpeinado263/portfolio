@@ -1,4 +1,4 @@
-import React from "react"; 
+import React from "react";
 import { useEffect, useState } from "react";
 import TypedText from "@/components/atoms/TypedText";
 
@@ -57,19 +57,13 @@ const TypingEffect = ({
         ${className}
       `}
     >
-
       {/* Contenedor de texto */}
-      <div className="flex items-center justify-center min-h-15 bg-white dark:bg-gray-900 px-8 py-4 rounded-full shadow-md border border-gray-200 dark:border-gray-800 w-full md:w-auto">
+      <div>
         <div className="flex items-center gap-1">
           <TypedText
             text={displayText}
             className="font-second text-xl md:text-2xl lg:text-3xl dark:text-gray-300 text-center m-0 leading-relaxed"
           />
-
-          {/* Cursor parpadeante */}
-          {cursor && (isTyping || showCursor) && (
-            <span className="inline-block w-0.75 h-6 md:h-7 lg:h-8 bg-blue-500 dark:bg-blue-400 ml-1 animate-blink" />
-          )}
         </div>
       </div>
 

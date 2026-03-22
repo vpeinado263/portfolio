@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import { NextSeo } from "next-seo";
 import Insights from "@/components/templates/Insights";
 import Footer from "@/components/organisms/Footer";
@@ -13,7 +13,6 @@ const insights = () => {
         </div>
       </main>
       <Footer />
-      
     </>
   );
 };

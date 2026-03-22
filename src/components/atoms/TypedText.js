@@ -1,4 +1,4 @@
-import React from "react"; 
+import React from "react";
 import { forwardRef } from "react";
 
 const TypedText = forwardRef(
@@ -6,8 +6,7 @@ const TypedText = forwardRef(
     {
       text = "",
       avatarSrc,
-      avatarAlt = "Avatar",
-      subtitle = "Full Stack Developer",
+      subtitle = "",
       showCursor = true,
       showGlow = true,
       showParticles = true,
@@ -58,40 +57,20 @@ const TypedText = forwardRef(
         )}
 
         {/* Contenedor de texto */}
-        <div
-          className="
-        flex flex-col items-center md:items-start gap-2
-        w-full max-w-2xl relative
-      "
-        >
+        <div>
           {/* Línea de texto con efecto typing */}
-          <div className="flex items-center justify-center md:justify-start">
-            <h1
-              ref={ref}
-              className="
+          <h1
+            ref={ref}
+            className="
               font-second text-2xl sm:text-3xl md:text-4xl lg:text-5xl
-              text-gray-700 dark:text-gray-300
               text-center md:text-left
               leading-tight min-h-12 md:min-h-16
               inline-block
               wrap-break-word
             "
-            >
-              {text}
-            </h1>
-
-            {/* Cursor animado */}
-            {showCursor && (
-              <span
-                className="
-              inline-block w-0.75 h-8 md:h-10 lg:h-12
-              bg-blue-500 ml-1 align-middle
-              animate-blink
-            "
-              />
-            )}
-          </div>
-
+          >
+            {text}
+          </h1>
           {/* Subtítulo */}
           {subtitle && (
             <p

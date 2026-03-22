@@ -9,21 +9,21 @@ const MyMenu = ({ mobile = false, onClose }) => {
     {
       title: "Principal",
       items: [
-        { path: "/", label: "Home"},
-        { path: "/about", label: "Sobre mí"},
+        { path: "/", label: "Home" },
+        { path: "/about", label: "Sobre mí" },
       ],
     },
     {
       title: "Trabajo",
       items: [
-        { path: "/projects", label: "Proyectos"},
-        { path: "/insights", label: "Insights"},
-        { path: "/certifications", label: "Certificaciones"},
+        { path: "/projects", label: "Proyectos" },
+        { path: "/insights", label: "Insights" },
+        { path: "/certifications", label: "Certificaciones" },
       ],
     },
     {
       title: "Personal",
-      items: [{ path: "/hobbies", label: "Hobbies"}],
+      items: [{ path: "/hobbies", label: "Hobbies" }],
     },
   ];
 
@@ -79,7 +79,9 @@ const MyMenu = ({ mobile = false, onClose }) => {
                         `}
                       >
                         <span className="text-xl">{item.icon}</span>
-                        <span className="text-base font-medium">{item.label}</span>
+                        <span className="text-base font-medium">
+                          {item.label}
+                        </span>
                       </Link>
                     </li>
                   ))}

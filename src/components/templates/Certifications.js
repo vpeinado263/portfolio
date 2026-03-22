@@ -46,17 +46,6 @@ const CertificationsData = [
       },
     ],
   },
-  {
-    category: "Alkemy",
-    institution: "Certificados de Finalización",
-    icon: "",
-    projects: [
-      {
-        title: "Muro",
-        link: "https://partners.alkemy.org/certificates/auth0|66c78e3125702b5570a032ee",
-      },
-    ],
-  },
 ];
 
 const Certifications = () => {

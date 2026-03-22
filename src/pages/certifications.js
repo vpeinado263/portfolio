@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import { NextSeo } from "next-seo";
 import Certifications from "@/components/templates/Certifications";
 import Footer from "@/components/organisms/Footer";

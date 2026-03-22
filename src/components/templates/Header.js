@@ -1,4 +1,4 @@
-import React from "react"; 
+import React from "react";
 import { ThemeContext } from "@/context/ThemeContextProvider";
 import { useContext, useState, useEffect } from "react";
 import { motion } from "framer-motion";
@@ -92,7 +92,9 @@ const Header = () => {
             data-tooltip={theme === "dark" ? "Modo claro" : "Modo oscuro"}
           >
             <Image
-              src={theme === "dark" ? "/imagenes/sunDark.png" : "/imagenes/sun.png"}
+              src={
+                theme === "dark" ? "/imagenes/sunDark.png" : "/imagenes/sun.png"
+              }
               alt="Toggle theme"
               width={40}
               height={40}
@@ -110,8 +112,7 @@ const Header = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-          >
-          </motion.div>
+          ></motion.div>
         </div>
       </motion.header>
     </>

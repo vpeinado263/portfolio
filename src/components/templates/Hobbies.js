@@ -1,4 +1,4 @@
-import React from "react"; 
+import React from "react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
@@ -8,11 +8,6 @@ const HobbiesData = [
     icon: "",
     color: "#58608c",
     items: [
-      {
-        name: "Programación",
-        description: "Proyectos Full Stack y experimentación continua",
-        icon: "",
-      },
       {
         name: "Herramientas de Gestión",
         description: "Notion para procesos, registros y organización de datos",
@@ -28,11 +23,6 @@ const HobbiesData = [
       {
         name: "Ciclismo",
         description: "Rutas de 20km diarios para mantener el estado físico",
-        icon: "",
-      },
-      {
-        name: "Lectura",
-        description: "Desarrollo personal y técnica profesional",
         icon: "",
       },
       {
@@ -52,11 +42,6 @@ const HobbiesData = [
         description: "Diseño y creación de piezas únicas de colección",
         icon: "",
       },
-      {
-        name: "Lectura",
-        description: "Ciencia ficción, historia y desarrollo personal",
-        icon: "",
-      },
     ],
   },
   {
@@ -66,12 +51,7 @@ const HobbiesData = [
     items: [
       {
         name: "Apicultura",
-        description: "Apiario de abejas recientemente creado",
-        icon: "",
-      },
-      {
-        name: "Apiario",
-        description: "Cuidado y mantenimiento de colmenas",
+        description: "Apiario de abejas, cuidado y mantenimiento de colmenas",
         icon: "",
       },
     ],
@@ -233,12 +213,7 @@ const Hobbies = () => {
           border-t border-gray-200 dark:border-gray-800
           pt-6
         "
-      >
-        <p>
-          🍯 Recientemente creador de un apiario de abejas - Apasionado por la
-          apicultura y la naturaleza
-        </p>
-      </motion.div>
+      ></motion.div>
     </section>
   );
 };
