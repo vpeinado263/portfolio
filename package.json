@@ -1,5 +1,8 @@
 {
   "name": "my-portfolio",
+  "engines": {
+    "node": "24.x"
+  },
   "version": "0.1.0",
   "type": "module",
   "private": true,
