@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  FaHtml5,
   FaCss3Alt,
   FaJsSquare,
   FaReact,
@@ -11,27 +10,6 @@ import {
 
 const projectsData = [
   {
-    category: "Mis comienzos con HTML",
-    icon: <FaHtml5 />,
-    color: "#e36226",
-    description:
-      "Proyectos simples que me ayudaron a entender la estructura básica de las páginas web y la semántica de HTML.",
-    technologies: ["HTML5", "Semántica"],
-    projects: [
-      {
-        title: "Gamer Master Kanives - Versión 1",
-        description: "Primera maquetación de sitio web para gamers",
-        link: "https://tarea-1-clase-html.vercel.app/",
-        github: "#",
-      },
-      {
-        title: "Gamer Master Kanives - Versión 2",
-        description: "Mejora de estructura y contenido",
-        link: "https://tarea-2-clase-html.vercel.app/",
-      },
-    ],
-  },
-  {
     category: "Explorando CSS",
     icon: <FaCss3Alt />,
     color: "#1572b6",
@@ -39,26 +17,6 @@ const projectsData = [
       "Aprendí sobre estilos, diseño responsivo, y cómo dar vida a las interfaces.",
     technologies: ["CSS3", "Flexbox", "Grid", "Responsive"],
     projects: [
-      {
-        title: "Gamer Master - Con Estilos",
-        description: "Aplicando estilos básicos",
-        link: "https://tarea-3-clase-css.vercel.app/",
-      },
-      {
-        title: "Gamer Master - Layouts",
-        description: "Explorando Flexbox y Grid",
-        link: "https://tarea-4-clase-css.vercel.app/",
-      },
-      {
-        title: "Tarjetas Interactivas - v1",
-        description: "Primer versión de tarjetas con hover",
-        link: "https://tarea-5-clase-css.vercel.app/",
-      },
-      {
-        title: "Tarjetas Interactivas - v2",
-        description: "Mejora de animaciones",
-        link: "https://tarea-6-clase-css.vercel.app/",
-      },
       {
         title: "Gamer Master - Diseño Final",
         description: "Versión responsive completa",
@@ -75,34 +33,9 @@ const projectsData = [
     technologies: ["JavaScript", "APIs", "DOM", "Fetch"],
     projects: [
       {
-        title: "Conversor de Peso Argentino",
-        description: "Conversor de divisas con tasas actualizadas",
-        link: "https://peso-argentino.vercel.app/",
-      },
-      {
         title: "Explorando Países",
         description: "API REST Countries - Información mundial",
         link: "https://consumiendo-api-rest-contries.vercel.app/",
-      },
-      {
-        title: "Elocuent JavaScript",
-        description: "Portada interactiva del libro",
-        link: "https://consumiendo-api-rest-contries-yhyq.vercel.app/",
-      },
-      {
-        title: "Herramientas de Cálculo",
-        description: "Utilidades matemáticas y conversiones",
-        link: "https://herramientas-de-precisi-n.vercel.app/",
-      },
-      {
-        title: "Notas Interactivas",
-        description: "CRUD de notas con localStorage",
-        link: "https://notas-interactivas.vercel.app/",
-      },
-      {
-        title: "API NASA",
-        description: "Astronomy Picture of the Day",
-        link: "https://nasa-api-wheat.vercel.app/",
       },
     ],
   },
@@ -114,31 +47,6 @@ const projectsData = [
       "Implementé componentes dinámicos, manejo de rutas y despliegues modernos.",
     technologies: ["React", "Next.js", "Hooks", "Context"],
     projects: [
-      {
-        title: "Figuritas App",
-        description: "Colección de figuritas con React",
-        link: "https://2da-tarea-react-next-js.vercel.app/",
-      },
-      {
-        title: "Relojes Mundiales",
-        description: "Zonas horarias interactivas",
-        link: "https://4ta-tarea-react-next-js.vercel.app/",
-      },
-      {
-        title: "Theme Switcher",
-        description: "Modo claro/oscuro con Context",
-        link: "https://5ta-tarea-react-next-js.vercel.app/",
-      },
-      {
-        title: "Shopping Cart",
-        description: "Carrito de compras con estado global",
-        link: "https://shopping-cart-jade-two.vercel.app/",
-      },
-      {
-        title: "Breaking Bad API",
-        description: "Personajes y citas de la serie",
-        link: "https://7ma-tarea-react-next-js.vercel.app/",
-      },
       {
         title: "Infinito JG",
         description: "Scroll infinito con imágenes",
