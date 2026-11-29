@@ -29,35 +29,39 @@ const LinkText = ({
     : {};
 
   // Tamaños
-  const sizeClasses = {
-    sm: "text-sm gap-1",
-    md: "text-base gap-1.5",
-    lg: "text-lg gap-2",
-  }[size];
+  const sizeClasses =
+    {
+      sm: "text-sm gap-1",
+      md: "text-base gap-1.5",
+      lg: "text-lg gap-2",
+    }[size] || "text-base gap-1.5";
 
   // Colores
-  const colorClasses = {
-    primary:
-      "text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300",
-    secondary:
-      "text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300",
-    gray: "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white",
-  }[color];
+  const colorClasses =
+    {
+      primary:
+        "text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300",
+      secondary:
+        "text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300",
+      gray: "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white",
+      inherit: "text-inherit",
+    }[color] || "";
 
   // Subrayado
-  const underlineClasses = {
-    none: "no-underline",
-    hover: "no-underline hover:underline",
-    always: "underline",
-  }[underline];
+  const underlineClasses =
+    {
+      none: "no-underline",
+      hover: "no-underline hover:underline",
+      always: "underline",
+    }[underline] || "no-underline";
 
   const baseClasses = `
     inline-flex items-center ${sizeClasses}
-    no-underline cursor-pointer
+    cursor-pointer no-underline
     transition-all duration-200 ease-in-out
     font-first
     focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2 focus-visible:rounded
-    ${disabled ? "opacity-50 pointer-events-none cursor-not-allowed" : ""}
+    ${disabled ? "pointer-events-none cursor-not-allowed opacity-50" : ""}
     ${colorClasses}
     ${underlineClasses}
   `;
@@ -103,29 +107,24 @@ const LinkText = ({
     ${className}
   `;
 
-  if (!isExternal) {
-    return (
-      <Link
-        href={href}
-        className={combinedClassName}
-        onClick={onClick}
-        aria-label={ariaLabel}
-        aria-disabled={disabled}
-        {...props}
-      >
-        {children}
-      </Link>
-    );
-  }
+  const handleClick = (event) => {
+    if (disabled) {
+      event.preventDefault();
+      return;
+    }
+
+    if (onClick) onClick(event);
+  };
 
   return (
     <Link
       href={href}
       className={combinedClassName}
-      onClick={onClick}
+      onClick={handleClick}
       aria-label={ariaLabel}
-      aria-disabled={disabled}
-      {...externalProps}
+      aria-disabled={disabled || undefined}
+      tabIndex={disabled ? -1 : undefined}
+      {...(isExternal ? externalProps : {})}
       {...props}
     >
       {children}

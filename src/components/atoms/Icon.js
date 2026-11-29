@@ -1,6 +1,5 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { useState } from "react";
 
 const Icon = ({
   src,
@@ -14,11 +13,25 @@ const Icon = ({
 }) => {
   const [imageError, setImageError] = useState(false);
 
+  // Si cambia el origen, volvemos a intentar cargar la imagen.
+  useEffect(() => {
+    setImageError(false);
+  }, [src]);
+
+  const handleKeyDown = (event) => {
+    if (!onClick) return;
+
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onClick(event);
+    }
+  };
+
   // Determinar clases de hover según el efecto seleccionado
   const getHoverClasses = () => {
     switch (hoverEffect) {
       case "scale":
-        return "hover:scale-120";
+        return "hover:scale-110";
       case "rotate":
         return "hover:rotate-12 hover:scale-110";
       case "glow":
@@ -33,12 +46,16 @@ const Icon = ({
     return (
       <div
         className={`
-          inline-flex items-center justify-center
-          w-6 h-6 md:w-7 md:h-7 lg:w-8 lg:h-8
-          bg-gray-100 dark:bg-gray-800 
-          rounded text-xs font-bold text-gray-600 dark:text-gray-300
-          uppercase ${className}
+          inline-flex items-center justify-center rounded
+          bg-gray-100 text-xs font-bold uppercase text-gray-600
+          dark:bg-gray-800 dark:text-gray-300 ${className}
         `}
+        style={{ width, height }}
+        onClick={onClick}
+        onKeyDown={handleKeyDown}
+        role={onClick ? "button" : undefined}
+        tabIndex={onClick ? 0 : undefined}
+        aria-label={onClick ? alt : undefined}
       >
         <span>{alt?.charAt(0) || "?"}</span>
       </div>
@@ -50,7 +67,11 @@ const Icon = ({
     inline-flex items-center justify-center
     leading-none transition-all duration-300
     ${onClick ? "cursor-pointer" : ""}
-    ${onClick ? "focus-visible:outline-2 focus-visible:outline-blue-400 focus-visible:outline-offset-2 focus-visible:rounded" : ""}
+    ${
+      onClick
+        ? "focus-visible:outline-2 focus-visible:outline-blue-400 focus-visible:outline-offset-2 focus-visible:rounded"
+        : ""
+    }
     ${className}
   `;
 
@@ -59,10 +80,8 @@ const Icon = ({
     block object-contain
     transition-all duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.275)]
     animate-fadeIn
-    ${grayscale ? "grayscale opacity-80 hover:grayscale-0 hover:opacity-100" : ""}
+    ${grayscale ? "opacity-80 grayscale hover:opacity-100 hover:grayscale-0" : ""}
     ${getHoverClasses()}
-    
-    // Efectos para dispositivos táctiles
     active:scale-90 active:opacity-80
   `;
 
@@ -70,8 +89,10 @@ const Icon = ({
     <div
       className={wrapperClasses}
       onClick={onClick}
+      onKeyDown={handleKeyDown}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
+      aria-label={onClick ? alt : undefined}
     >
       <Image
         src={src}

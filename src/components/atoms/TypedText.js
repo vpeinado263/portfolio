@@ -1,88 +1,56 @@
-import React from "react";
-import { forwardRef } from "react";
+import React, { forwardRef } from "react";
 
 const TypedText = forwardRef(
   (
     {
       text = "",
-      avatarSrc,
       subtitle = "",
       showCursor = true,
-      showGlow = true,
-      showParticles = true,
+      cursorVisible = true,
+      className = "",
     },
     ref,
   ) => {
     return (
       <div
-        className="
-      flex flex-col items-center justify-center gap-4 md:gap-12 
-      w-full max-w-4xl mx-auto px-4 py-8 md:py-12 lg:py-16 
-      lg:ml-56 lg:max-w-225 lg:px-8
-      relative
-    "
+        className={`
+          relative mx-auto flex w-full max-w-4xl flex-col items-center
+          justify-center px-4 py-8 md:py-12 lg:px-8 lg:py-16
+          ${className}
+        `}
       >
-        {/* Avatar con efectos visuales */}
-        {avatarSrc && (
-          <div className="relative w-fit z-10 md:shrink-0 transform scale-90 md:scale-100">
-            {/* Glow effect */}
-            {showGlow && (
-              <div
-                className="
-              absolute -inset-2.5
-              bg-gradient-radial from-blue-500 to-transparent
-              opacity-30 rounded-full blur-md
-              animate-pulseGlow
-              group-hover:opacity-70 group-hover:blur-xl
-              transition-all duration-300
-              -z-10
-            "
-              />
-            )}
-
-            {/* Partículas rotantes */}
-            {showParticles && (
-              <div
-                className="
-              absolute -inset-4
-              border border-blue-500/0 rounded-full
-              hover:border-blue-500/30 hover:border-dashed
-              animate-rotate
-              transition-opacity duration-300
-              pointer-events-none
-            "
-              />
-            )}
-          </div>
-        )}
-
-        {/* Contenedor de texto */}
-        <div>
-          {/* Línea de texto con efecto typing */}
+        <div className="w-full text-center">
+          {/* El texto animado se oculta a lectores de pantalla y se anuncia completo con aria-label. */}
           <h1
             ref={ref}
+            aria-label={text}
             className="
-              font-second text-2xl sm:text-3xl md:text-4xl lg:text-5xl
-              text-center md:text-left
-              leading-tight min-h-12 md:min-h-16
-              inline-block
-              wrap-break-word
+              inline-block min-h-12 max-w-full wrap-break-word font-second
+              text-2xl leading-tight text-gray-900 sm:text-3xl md:min-h-16
+              md:text-4xl lg:text-5xl dark:text-gray-100
             "
           >
-            {text}
+            <span aria-hidden="true">{text}</span>
+            {showCursor && (
+              <span
+                aria-hidden="true"
+                className={`
+                  ml-1 inline-block h-[0.9em] w-0.75 rounded-full
+                  bg-blue-500 align-[-0.05em] transition-opacity duration-150
+                  dark:bg-blue-400 ${cursorVisible ? "opacity-100" : "opacity-0"}
+                `}
+              />
+            )}
           </h1>
+
           {/* Subtítulo */}
           {subtitle && (
             <p
               className="
-            font-third text-sm md:text-base
-            text-gray-400 dark:text-gray-500
-            mt-2 md:mt-4
-            text-center md:text-left
-            uppercase tracking-wider opacity-80
-            border-t border-gray-200 dark:border-gray-800
-            pt-3 md:pt-4
-          "
+                mt-4 border-t border-gray-200 pt-4 font-third text-sm
+                uppercase tracking-wider text-gray-600 dark:border-gray-800
+                dark:text-gray-400 md:text-base
+              "
             >
               {subtitle}
             </p>
