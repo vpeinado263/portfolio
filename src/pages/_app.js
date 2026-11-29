@@ -1,13 +1,16 @@
 import React from "react";
 import { DefaultSeo } from "next-seo";
+import { MotionConfig } from "framer-motion";
 import ThemeContextProvider from "@/context/ThemeContextProvider";
+import Navbar from "@/components/organisms/Navbar";
+import Header from "@/components/templates/Header";
 import "@/styles/globals.css";
 
 const App = ({ Component, pageProps }) => {
   return (
     <>
       <DefaultSeo
-        title="Victor Peinado | Desarrollador Web"
+        title="Desarrollador Web"
         titleTemplate="%s | Victor Peinado"
         description="Portfolio de Victor Peinado. Explora mis proyectos y habilidades."
         openGraph={{
@@ -17,20 +20,12 @@ const App = ({ Component, pageProps }) => {
           site_name: "Victor Peinado Portfolio",
           images: [
             {
-              url: "https://my-portfolio-victor-nu.vercel.app/agile.png",
+              url: "https://my-portfolio-victor-nu.vercel.app/imagenes/agile.png",
               width: 800,
               height: 600,
               alt: "Victor Peinado",
             },
           ],
-        }}
-        twitter={{
-          handle: "@mi_twitter",
-          site: "@mi_portafolio",
-          cardType: "summary_large_image",
-        }}
-        facebook={{
-          appId: "123456789012345",
         }}
         additionalMetaTags={[
           {
@@ -56,7 +51,24 @@ const App = ({ Component, pageProps }) => {
       />
 
       <ThemeContextProvider>
-        <Component {...pageProps} />
+        <MotionConfig reducedMotion="user">
+          {/* Enlace de salto global: funciona en móvil y escritorio. */}
+          <a
+            href="#main-content"
+            className="
+              sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4
+              focus:z-100 focus:rounded-md focus:bg-gray-900 focus:px-4 focus:py-2
+              focus:text-sm focus:font-medium focus:text-white focus:shadow-lg
+              dark:focus:bg-white dark:focus:text-gray-900
+            "
+          >
+            Saltar al contenido principal
+          </a>
+
+          <Navbar />
+          <Header />
+          <Component {...pageProps} />
+        </MotionConfig>
       </ThemeContextProvider>
     </>
   );
