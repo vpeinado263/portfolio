@@ -1,43 +1,52 @@
-import React from "react";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import TypedText from "@/components/atoms/TypedText";
 
 const TypingEffect = ({
-  avatarSrc,
-  avatarAlt = "Victor Peinado",
-  avatarSize = 120,
   text = "Hola, soy Victor Peinado",
   typingSpeed = 50,
   cursor = true,
   subtitle = "",
-  showGlow = true,
   className = "",
 }) => {
   const [displayText, setDisplayText] = useState("");
   const [isTyping, setIsTyping] = useState(true);
-  const [showCursor, setShowCursor] = useState(true);
+  const [cursorVisible, setCursorVisible] = useState(true);
 
   useEffect(() => {
-    if (!text) return;
+    if (!text) {
+      setDisplayText("");
+      setIsTyping(false);
+      return;
+    }
+
+    // Respeta la preferencia de movimiento reducido: muestra el texto completo.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDisplayText(text);
+      setIsTyping(false);
+      setCursorVisible(true);
+      return;
+    }
 
     let currentIndex = 0;
-    setIsTyping(true);
+    let timeoutId;
+    let cursorInterval;
+
     setDisplayText("");
+    setIsTyping(true);
 
     const typeCharacter = () => {
       if (currentIndex < text.length) {
-        setDisplayText(text.slice(0, currentIndex + 1));
-        currentIndex++;
+        currentIndex += 1;
+        setDisplayText(text.slice(0, currentIndex));
         timeoutId = setTimeout(typeCharacter, typingSpeed);
       } else {
         setIsTyping(false);
       }
     };
 
-    let timeoutId = setTimeout(typeCharacter, typingSpeed);
-
-    const cursorInterval = setInterval(() => {
-      setShowCursor((prev) => !prev);
+    timeoutId = setTimeout(typeCharacter, typingSpeed);
+    cursorInterval = setInterval(() => {
+      setCursorVisible((previous) => !previous);
     }, 500);
 
     return () => {
@@ -47,32 +56,13 @@ const TypingEffect = ({
   }, [text, typingSpeed]);
 
   return (
-    <div
-      className={`
-        flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12
-        p-8 md:p-12 lg:p-16
-        w-full max-w-2xl md:max-w-4xl mx-auto
-        lg:ml-56 lg:max-w-225
-        ${!displayText ? "opacity-70" : ""}
-        ${className}
-      `}
-    >
-      {/* Contenedor de texto */}
-      <div>
-        <div className="flex items-center gap-1">
-          <TypedText
-            text={displayText}
-            className="font-second text-xl md:text-2xl lg:text-3xl dark:text-gray-300 text-center m-0 leading-relaxed"
-          />
-        </div>
-      </div>
-
-      {/* Subtítulo (solo en desktop) */}
-      {subtitle && (
-        <p className="hidden md:block text-sm md:text-base text-gray-500 dark:text-gray-400 mt-4 text-center md:text-left font-third uppercase tracking-wider border-t border-gray-200 dark:border-gray-800 pt-4 max-w-md">
-          {subtitle}
-        </p>
-      )}
+    <div className={`flex w-full items-center justify-center ${className}`}>
+      <TypedText
+        text={displayText}
+        subtitle={subtitle}
+        showCursor={cursor}
+        cursorVisible={isTyping ? true : cursorVisible}
+      />
     </div>
   );
 };

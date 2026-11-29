@@ -5,54 +5,41 @@ import { useState } from "react";
 const HobbiesData = [
   {
     category: "Tecnología",
-    icon: "",
     color: "#58608c",
     items: [
       {
         name: "Herramientas de Gestión",
         description: "Notion para procesos, registros y organización de datos",
-        icon: "",
       },
     ],
   },
   {
-    category: "Salud y Bienestar",
-    icon: "",
+    category: "Salud",
     color: "#024873",
     items: [
       {
         name: "Ciclismo",
         description: "Rutas de 20km diarios para mantener el estado físico",
-        icon: "",
-      },
-      {
-        name: "Meditación",
-        description: "Práctica diaria de mindfulness y bienestar mental",
-        icon: "",
       },
     ],
   },
   {
-    category: "Arte y Cultura",
-    icon: "",
+    category: "Arte",
     color: "#594c59",
     items: [
       {
         name: "Cuchillería Artesanal",
         description: "Diseño y creación de piezas únicas de colección",
-        icon: "",
       },
     ],
   },
   {
     category: "Naturaleza",
-    icon: "",
     color: "#2d5a27",
     items: [
       {
         name: "Apicultura",
         description: "Apiario de abejas, cuidado y mantenimiento de colmenas",
-        icon: "",
       },
     ],
   },
@@ -81,34 +68,22 @@ const Hobbies = () => {
   return (
     <section
       id="hobbies"
-      className="
-        min-h-screen w-full
-        max-w-7xl mx-auto
-        px-6 py-16 md:px-8 md:py-20 lg:px-12 lg:py-24
-        lg:w-[calc(100%-var(--navbar-width))] lg:ml-(--navbar-width)
-        xl:w-[calc(100%-var(--navbar-width-lg))] xl:ml-(--navbar-width-lg)
-      "
+      className="mx-auto min-h-screen w-full max-w-7xl px-4 py-10 md:px-8 md:py-16 lg:px-12 lg:py-20"
     >
-      <motion.h2
+      <motion.h1
         className="
-          text-3xl md:text-4xl lg:text-5xl
-          text-center
-          mb-12 md:mb-16 lg:mb-20
-          font-second
-          text-gray-800 dark:text-gray-200
+          mb-10 text-center font-second text-3xl text-gray-900
+          dark:text-gray-100 md:mb-14 md:text-4xl lg:mb-16 lg:text-5xl
         "
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
         Mis Hobbies e Intereses
-      </motion.h2>
+      </motion.h1>
 
       <motion.div
-        className="
-          grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4
-          gap-6 md:gap-8
-        "
+        className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 xl:grid-cols-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -117,17 +92,10 @@ const Hobbies = () => {
           <motion.div
             key={index}
             className={`
-              relative
-              p-6 md:p-8
-              rounded-2xl
-              bg-white dark:bg-gray-900
-              border-2 border-transparent
-              transition-all duration-300
-              hover:-translate-y-2
-              hover:shadow-xl
-              overflow-hidden
-              cursor-pointer
-              ${activeCategory === index ? "shadow-2xl scale-[1.02]" : ""}
+              relative isolate overflow-hidden rounded-2xl border-2
+              bg-white p-6 transition-all duration-300 hover:shadow-xl
+              dark:bg-gray-900 md:p-8
+              ${activeCategory === index ? "shadow-2xl" : ""}
             `}
             variants={itemVariants}
             whileHover={{ y: -5 }}
@@ -148,11 +116,10 @@ const Hobbies = () => {
             />
 
             {/* Header de la categoría */}
-            <div className="flex items-center gap-4 mb-6 mt-2">
-              <span className="text-4xl leading-none">{category.icon}</span>
-              <h3 className="text-xl md:text-2xl font-first text-gray-800 dark:text-gray-200">
+            <div className="mt-2 mb-6">
+              <h2 className="font-first text-xl text-gray-800 dark:text-gray-200 md:text-2xl">
                 {category.category}
-              </h3>
+              </h2>
             </div>
 
             {/* Lista de hobbies */}
@@ -161,25 +128,19 @@ const Hobbies = () => {
                 <motion.li
                   key={idx}
                   className="
-                    flex items-start gap-3
-                    p-3 rounded-lg
-                    bg-gray-50 dark:bg-gray-800
-                    transition-all duration-200
-                    hover:translate-x-1
-                    hover:bg-gray-100 dark:hover:bg-gray-700
+                    flex items-start gap-3 rounded-lg bg-gray-50 p-3
+                    transition-all duration-200 hover:translate-x-1
+                    hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700
                   "
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.1 }}
                 >
-                  <span className="text-xl min-w-8 text-center">
-                    {item.icon}
-                  </span>
                   <div className="flex-1">
-                    <strong className="block text-sm md:text-base text-gray-800 dark:text-gray-200 mb-1">
+                    <strong className="mb-1 block text-sm text-gray-800 dark:text-gray-200 md:text-base">
                       {item.name}
                     </strong>
-                    <span className="text-xs md:text-sm text-gray-500 dark:text-gray-400">
+                    <span className="text-xs text-gray-500 dark:text-gray-400 md:text-sm">
                       {item.description}
                     </span>
                   </div>
@@ -187,33 +148,19 @@ const Hobbies = () => {
               ))}
             </ul>
 
-            {/* Efecto de glow */}
+            {/* Efecto de glow por detrás del contenido */}
             {activeCategory === index && (
               <motion.div
-                className="absolute inset-0 pointer-events-none z-0"
+                className="pointer-events-none absolute inset-0 -z-10"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 0.1 }}
                 style={{ background: category.color }}
+                aria-hidden="true"
               />
             )}
           </motion.div>
         ))}
       </motion.div>
-
-      {/* Mensaje adicional sobre el apiario */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.8 }}
-        className="
-          mt-12 text-center
-          text-gray-600 dark:text-gray-400
-          text-sm md:text-base
-          italic
-          border-t border-gray-200 dark:border-gray-800
-          pt-6
-        "
-      ></motion.div>
     </section>
   );
 };

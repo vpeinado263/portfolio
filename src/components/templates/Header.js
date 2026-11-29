@@ -1,120 +1,138 @@
-import React from "react";
-import { ThemeContext } from "@/context/ThemeContextProvider";
-import { useContext, useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/router";
+import { motion } from "framer-motion";
+import { FaBars, FaTimes } from "react-icons/fa";
+import { ThemeContext } from "@/context/ThemeContextProvider";
+import MyMenu from "@/components/molecules/MyMenu";
 
 const Header = () => {
   const { theme, toggleTheme } = useContext(ThemeContext);
+  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef(null);
+  const isDark = theme === "dark";
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    requestAnimationFrame(() => menuButtonRef.current?.focus());
+  };
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 8);
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Cierra el menú al navegar a otra página.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [router.asPath]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        requestAnimationFrame(() => menuButtonRef.current?.focus());
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
+
   return (
     <>
-      {/* Skip Link para accesibilidad */}
-      <Link
-        href="#main-content"
-        className="
-          absolute -top-12 left-0
-          bg-gray-700 dark:bg-gray-800 text-white
-          px-4 py-2 md:px-3 md:py-1.5
-          no-underline
-          z-1001
-          transition-all duration-300
-          rounded-br-md
-          text-sm md:text-xs font-medium
-          focus:top-0
-          focus:outline-2 focus:outline-blue-500 focus:outline-offset-2
-        "
-      >
-        Saltar al contenido principal
-      </Link>
-
       <motion.header
         className={`
-          fixed top-0 left-0 right-0
-          z-40
-          bg-white dark:bg-gray-900
-          border-b border-gray-200 dark:border-gray-800
-          transition-all duration-300
-          ${scrolled ? "backdrop-blur-md bg-white/95 dark:bg-gray-900/95 shadow-lg" : ""}
-          lg:hidden
+          fixed top-0 right-0 left-0 z-40 border-b
+          transition-all duration-300 lg:hidden
+          ${
+            scrolled
+              ? "border-gray-200 bg-white/95 shadow-md backdrop-blur-md dark:border-gray-800 dark:bg-gray-900/95"
+              : "border-transparent bg-white dark:bg-gray-900"
+          }
         `}
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
       >
-        <div
-          className="
-          max-w-7xl mx-auto
-          px-4 py-2 md:px-6 md:py-3
-          flex justify-between items-center
-        "
-        >
-          {/* Botón de cambio de tema */}
-          <button
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 md:px-6">
+          {/* Marca */}
+          <Link
+            href="/"
             className="
-              relative
-              bg-transparent border-none
-              cursor-pointer
-              p-2
-              rounded-full
-              flex items-center justify-center
-              transition-colors duration-200
-              hover:bg-gray-100 dark:hover:bg-gray-800
-              group
-              before:content-[attr(data-tooltip)]
-              before:absolute before:-bottom-10 before:left-1/2
-              before:-translate-x-1/2
-              before:bg-gray-700 dark:before:bg-gray-800
-              before:text-white
-              before:px-2 before:py-1
-              before:rounded
-              before:text-xs
-              before:whitespace-nowrap
-              before:opacity-0 before:invisible
-              before:transition-all before:duration-200
-              before:pointer-events-none
-              before:z-50
-              hover:before:opacity-100 hover:before:visible
-              md:before:hidden
+              rounded-md font-second text-lg text-gray-900 no-underline
+              transition-colors hover:text-blue-600
+              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500
+              dark:text-gray-100 dark:hover:text-blue-400
             "
-            onClick={toggleTheme}
-            aria-label={`Cambiar a modo ${theme === "dark" ? "claro" : "oscuro"}`}
-            data-tooltip={theme === "dark" ? "Modo claro" : "Modo oscuro"}
           >
-            <Image
-              src={
-                theme === "dark" ? "/imagenes/sunDark.png" : "/imagenes/sun.png"
-              }
-              alt="Toggle theme"
-              width={40}
-              height={40}
-              className="
-                w-8 h-8 md:w-7 md:h-7
-                transition-transform duration-300
-                group-hover:rotate-15
-              "
-              priority
-            />
-          </button>
+            Victor Peinado
+          </Link>
 
-          {/* Navbar (solo en móvil/tablet) */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          ></motion.div>
+          <div className="flex items-center gap-1">
+            {/* Cambio de tema */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Cambiar a modo ${isDark ? "claro" : "oscuro"}`}
+              className="
+                group flex h-10 w-10 items-center justify-center rounded-full
+                transition-colors duration-200 hover:bg-gray-100
+                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500
+                dark:hover:bg-gray-800
+              "
+            >
+              <Image
+                src={isDark ? "/imagenes/sunDark.png" : "/imagenes/sun.png"}
+                alt=""
+                width={32}
+                height={32}
+                priority
+                className="h-7 w-7 object-contain transition-transform duration-300 group-hover:rotate-12"
+              />
+            </button>
+
+            {/* Menú móvil */}
+            <button
+              type="button"
+              ref={menuButtonRef}
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+              className="
+                flex h-10 w-10 items-center justify-center rounded-full
+                text-lg text-gray-700 transition-colors duration-200
+                hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2
+                focus-visible:outline-blue-500 dark:text-gray-300 dark:hover:bg-gray-800
+              "
+            >
+              {menuOpen ? (
+                <FaTimes aria-hidden="true" />
+              ) : (
+                <FaBars aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
       </motion.header>
+
+      {/* Se renderiza fuera del header para que position: fixed sea relativo al viewport. */}
+      <MyMenu mobile open={menuOpen} onClose={closeMenu} />
     </>
   );
 };

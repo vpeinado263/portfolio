@@ -49,35 +49,22 @@ const Insights = () => {
   return (
     <section
       id="insights"
-      className="
-        min-h-screen
-        px-8 py-16 md:px-12 md:py-20 lg:px-16 lg:py-24
-        w-full max-w-7xl mx-auto
-        lg:ml-56 lg:w-[calc(100%-14rem)]
-        xl:max-w-350
-      "
+      className="mx-auto min-h-screen w-full max-w-7xl px-4 py-10 md:px-8 md:py-16 lg:px-12 lg:py-20"
     >
-      <motion.h2
+      <motion.h1
         className="
-          text-3xl md:text-4xl lg:text-5xl
-          text-center
-          mb-12 md:mb-16
-          font-second
-          text-gray-800 dark:text-gray-200
+          mb-10 text-center font-second text-3xl text-gray-900
+          dark:text-gray-100 md:mb-14 md:text-4xl lg:text-5xl
         "
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
         Proyectos Destacados
-      </motion.h2>
+      </motion.h1>
 
       <motion.div
-        className="
-          grid grid-cols-1 lg:grid-cols-2
-          gap-8 md:gap-10 lg:gap-12
-          items-start
-        "
+        className="grid grid-cols-1 items-start gap-8 md:gap-10 lg:grid-cols-2 lg:gap-12"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -86,38 +73,34 @@ const Insights = () => {
           <motion.div
             key={catIndex}
             className="
-              bg-white dark:bg-gray-900
-              rounded-2xl
-              p-6 md:p-8
-              border border-gray-200 dark:border-gray-800
-              h-fit
+              h-fit rounded-2xl border border-gray-200 bg-white p-6
+              dark:border-gray-800 dark:bg-gray-900 md:p-8
             "
             variants={itemVariants}
           >
             {/* Header de categoría */}
-            <div className="flex items-center gap-4 mb-4">
-              <span className="text-3xl md:text-4xl">{category.icon}</span>
-              <h3 className="text-xl md:text-2xl font-first text-gray-800 dark:text-gray-200">
+            <div className="mb-4 flex items-center gap-4">
+              <span className="text-3xl md:text-4xl" aria-hidden="true">
+                {category.icon}
+              </span>
+              <h2 className="font-first text-xl text-gray-800 dark:text-gray-200 md:text-2xl">
                 {category.category}
-              </h3>
+              </h2>
             </div>
 
             {/* Descripción */}
-            <p className="text-base md:text-lg text-gray-500 dark:text-gray-400 mb-6 leading-relaxed">
+            <p className="mb-6 text-base leading-relaxed text-gray-500 dark:text-gray-400 md:text-lg">
               {category.description}
             </p>
 
             {/* Tecnologías de la categoría */}
-            <div className="flex flex-wrap gap-2 mb-8">
+            <div className="mb-8 flex flex-wrap gap-2">
               {category.technologies.map((tech, i) => (
                 <span
                   key={i}
                   className="
-                    px-3 py-1
-                    bg-gray-200 dark:bg-gray-800
-                    text-gray-700 dark:text-gray-300
-                    rounded-full
-                    text-sm font-third
+                    rounded-full bg-gray-200 px-3 py-1 font-third text-sm
+                    text-gray-700 dark:bg-gray-800 dark:text-gray-300
                   "
                 >
                   {tech}
@@ -130,86 +113,102 @@ const Insights = () => {
               {category.projects.map((project, projIndex) => {
                 const projectId = `${catIndex}-${projIndex}`;
                 const isExpanded = expandedProject === projectId;
+                const buttonId = `project-trigger-${projectId}`;
+                const panelId = `project-panel-${projectId}`;
 
                 return (
                   <motion.div
                     key={projIndex}
                     className={`
-                      bg-gray-50 dark:bg-gray-800
-                      rounded-xl
-                      p-4
-                      cursor-pointer
-                      transition-all duration-300
-                      border border-transparent
-                      hover:border-blue-500 dark:hover:border-blue-400
-                      hover:bg-gray-100 dark:hover:bg-gray-700
-                      ${isExpanded ? "border-blue-500 dark:border-blue-400" : ""}
+                      rounded-xl border bg-gray-50 transition-all duration-300
+                      dark:bg-gray-800
+                      ${
+                        isExpanded
+                          ? "border-blue-500 dark:border-blue-400"
+                          : "border-transparent hover:border-blue-500 dark:hover:border-blue-400"
+                      }
                     `}
-                    whileHover={{ scale: 1.02 }}
-                    onClick={() =>
-                      setExpandedProject(isExpanded ? null : projectId)
-                    }
+                    whileHover={{ scale: 1.01 }}
                   >
-                    {/* Header del proyecto */}
-                    <div className="flex justify-between items-center mb-2">
-                      <h4 className="text-base md:text-lg font-semibold text-gray-800 dark:text-gray-200">
-                        {project.title}
-                      </h4>
-                      <span className="text-xl md:text-2xl text-blue-500 dark:text-blue-400 font-bold">
-                        {isExpanded ? "−" : "+"}
+                    <button
+                      type="button"
+                      id={buttonId}
+                      onClick={() =>
+                        setExpandedProject(isExpanded ? null : projectId)
+                      }
+                      aria-expanded={isExpanded}
+                      aria-controls={panelId}
+                      className="
+                        w-full cursor-pointer rounded-xl p-4 text-left
+                        transition-colors duration-200 hover:bg-gray-100
+                        focus-visible:outline-2 focus-visible:outline-offset-2
+                        focus-visible:outline-blue-500 dark:hover:bg-gray-700
+                      "
+                    >
+                      {/* Header del proyecto */}
+                      <span className="mb-2 flex items-center justify-between gap-3">
+                        <span className="text-base font-semibold text-gray-800 dark:text-gray-200 md:text-lg">
+                          {project.title}
+                        </span>
+                        <span
+                          className="text-xl font-bold text-blue-500 dark:text-blue-400 md:text-2xl"
+                          aria-hidden="true"
+                        >
+                          {isExpanded ? "−" : "+"}
+                        </span>
                       </span>
-                    </div>
 
-                    {/* Descripción del proyecto */}
-                    <p className="text-sm md:text-base text-gray-500 dark:text-gray-400">
-                      {project.description}
-                    </p>
+                      {/* Descripción del proyecto */}
+                      <span className="block text-sm text-gray-500 dark:text-gray-400 md:text-base">
+                        {project.description}
+                      </span>
+                    </button>
 
                     {/* Detalles expandidos */}
-                    <AnimatePresence>
+                    <AnimatePresence initial={false}>
                       {isExpanded && (
                         <motion.div
+                          id={panelId}
+                          role="region"
+                          aria-labelledby={buttonId}
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: "auto" }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.3 }}
-                          className="mt-4 pt-4 border-t border-gray-300 dark:border-gray-600"
+                          className="overflow-hidden"
                         >
-                          {/* Tecnologías del proyecto */}
-                          <div className="flex flex-wrap gap-2 mb-4">
-                            {project.tech.map((t, i) => (
-                              <span
-                                key={i}
-                                className="
-                                  px-2 py-1
-                                  bg-gray-400 dark:bg-gray-600
-                                  text-white dark:text-gray-200
-                                  rounded-lg
-                                  text-xs
-                                "
-                              >
-                                {t}
-                              </span>
-                            ))}
-                          </div>
+                          <div className="border-t border-gray-300 px-4 pt-4 pb-4 dark:border-gray-600">
+                            {/* Tecnologías del proyecto */}
+                            <div className="mb-4 flex flex-wrap gap-2">
+                              {project.tech.map((tech, i) => (
+                                <span
+                                  key={i}
+                                  className="
+                                    rounded-lg bg-blue-600 px-2 py-1 text-xs
+                                    text-white dark:bg-blue-500 dark:text-white
+                                  "
+                                >
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
 
-                          {/* Link al proyecto */}
-                          <Link
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="
-                              inline-flex items-center
-                              text-blue-500 dark:text-blue-400
-                              hover:text-blue-600 dark:hover:text-blue-300
-                              font-medium
-                              transition-transform duration-200
-                              hover:translate-x-1
-                            "
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            Ver proyecto →
-                          </Link>
+                            {/* Link al proyecto */}
+                            <Link
+                              href={project.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="
+                                inline-flex items-center font-medium text-blue-500
+                                transition-transform duration-200 hover:translate-x-1
+                                hover:text-blue-600 focus-visible:outline-2
+                                focus-visible:outline-offset-2 focus-visible:outline-blue-500
+                                dark:text-blue-400 dark:hover:text-blue-300
+                              "
+                            >
+                              Ver proyecto →
+                            </Link>
+                          </div>
                         </motion.div>
                       )}
                     </AnimatePresence>

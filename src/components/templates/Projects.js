@@ -169,74 +169,58 @@ const Projects = () => {
   return (
     <motion.section
       id="projects"
-      className="
-        min-h-screen
-        px-8 py-16 md:px-12 md:py-20 lg:px-16 lg:py-24
-        w-full max-w-7xl mx-auto
-        lg:ml-56 lg:w-[calc(100%-14rem)]
-        xl:max-w-350
-      "
+      className="mx-auto min-h-screen w-full max-w-7xl px-4 py-10 md:px-8 md:py-16 lg:px-12 lg:py-20"
       initial="hidden"
       animate="visible"
       variants={containerVariants}
     >
-      <motion.h2
+      <motion.h1
         className="
-          text-3xl md:text-4xl lg:text-5xl
-          text-center
-          mb-12 md:mb-16
-          font-second
-          text-gray-800 dark:text-gray-200
+          mb-10 text-center font-second text-3xl text-gray-900
+          dark:text-gray-100 md:mb-14 md:text-4xl lg:text-5xl
         "
         variants={itemVariants}
       >
         Mi Trayectoria de Aprendizaje
-      </motion.h2>
+      </motion.h1>
 
       {projectsData.map((category, catIndex) => (
         <motion.div
           key={catIndex}
           className="
-            mb-12 md:mb-16
-            p-6 md:p-8 lg:p-10
-            border-2 border-gray-200 dark:border-gray-800
-            rounded-2xl
-            bg-white dark:bg-gray-900
-            transition-colors duration-300
-            hover:border-opacity-100
+            mb-10 rounded-2xl border-2 bg-white p-6 transition-colors
+            duration-300 dark:bg-gray-900 md:mb-14 md:p-8 lg:p-10
           "
           variants={itemVariants}
           style={{ borderColor: category.color }}
         >
           {/* Header de categoría */}
-          <div className="flex items-center gap-4 mb-4">
+          <div className="mb-4 flex items-center gap-4">
             <div
-              className="text-3xl md:text-4xl leading-none"
+              className="text-3xl leading-none md:text-4xl"
               style={{ color: category.color }}
+              aria-hidden="true"
             >
               {category.icon}
             </div>
-            <h3 className="text-xl md:text-2xl font-first text-gray-800 dark:text-gray-200">
+            <h2 className="font-first text-xl text-gray-800 dark:text-gray-200 md:text-2xl">
               {category.category}
-            </h3>
+            </h2>
           </div>
 
           {/* Descripción */}
-          <p className="text-base md:text-lg text-gray-500 dark:text-gray-400 mb-6 leading-relaxed">
+          <p className="mb-6 text-base leading-relaxed text-gray-500 dark:text-gray-400 md:text-lg">
             {category.description}
           </p>
 
           {/* Tecnologías */}
-          <div className="flex flex-wrap gap-2 mb-8">
+          <div className="mb-8 flex flex-wrap gap-2">
             {category.technologies.map((tech, i) => (
               <span
                 key={i}
                 className="
-                  px-3 py-1
-                  bg-gray-200 dark:bg-gray-800
-                  text-gray-700 dark:text-gray-300
-                  rounded-full
-                  text-sm font-third
+                  rounded-full bg-gray-200 px-3 py-1 font-third text-sm
+                  text-gray-700 dark:bg-gray-800 dark:text-gray-300
                 "
               >
                 {tech}
@@ -245,23 +229,14 @@ const Projects = () => {
           </div>
 
           {/* Grid de proyectos */}
-          <div
-            className="
-            grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3
-            gap-4 md:gap-5 lg:gap-6
-          "
-          >
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3 lg:gap-6">
             {category.projects.map((project, projIndex) => (
               <motion.div
                 key={projIndex}
                 className="
-                  bg-gray-50 dark:bg-gray-800
-                  rounded-xl
-                  overflow-hidden
-                  transition-all duration-300
-                  border border-gray-200 dark:border-gray-700
-                  hover:border-blue-500 dark:hover:border-blue-400
-                  hover:shadow-lg
+                  overflow-hidden rounded-xl border border-gray-200 bg-gray-50
+                  transition-all duration-300 hover:border-blue-500 hover:shadow-lg
+                  dark:border-gray-700 dark:bg-gray-800 dark:hover:border-blue-400
                 "
                 whileHover={{ y: -5, scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 300 }}
@@ -270,41 +245,42 @@ const Projects = () => {
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block no-underline text-inherit"
+                  className="
+                    group block p-5 text-inherit no-underline
+                    focus-visible:outline-2 focus-visible:outline-offset-2
+                    focus-visible:outline-blue-500
+                  "
                 >
-                  <div className="p-5">
-                    {/* Icono del proyecto */}
-                    <div
-                      className="text-2xl mb-3"
-                      style={{ color: category.color }}
-                    >
-                      {category.icon}
-                    </div>
-
-                    {/* Título */}
-                    <h4 className="text-base md:text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">
-                      {project.title}
-                    </h4>
-
-                    {/* Descripción */}
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">
-                      {project.description}
-                    </p>
-
-                    {/* Link text con icono */}
-                    <span
-                      className="
-                      inline-flex items-center gap-2
-                      text-blue-500 dark:text-blue-400
-                      text-sm font-medium
-                      transition-all duration-200
-                      group-hover:gap-3
-                    "
-                    >
-                      Ver proyecto
-                      <FaExternalLinkAlt className="text-xs" />
-                    </span>
+                  {/* Icono del proyecto */}
+                  <div
+                    className="mb-3 text-2xl"
+                    style={{ color: category.color }}
+                    aria-hidden="true"
+                  >
+                    {category.icon}
                   </div>
+
+                  {/* Título */}
+                  <h3 className="mb-2 text-base font-semibold text-gray-800 dark:text-gray-200 md:text-lg">
+                    {project.title}
+                  </h3>
+
+                  {/* Descripción */}
+                  <p className="mb-4 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+                    {project.description}
+                  </p>
+
+                  {/* Link text con icono */}
+                  <span
+                    className="
+                      inline-flex items-center gap-2 text-sm font-medium
+                      text-blue-500 transition-all duration-200
+                      group-hover:gap-3 dark:text-blue-400
+                    "
+                  >
+                    Ver proyecto
+                    <FaExternalLinkAlt className="text-xs" aria-hidden="true" />
+                  </span>
                 </Link>
               </motion.div>
             ))}
