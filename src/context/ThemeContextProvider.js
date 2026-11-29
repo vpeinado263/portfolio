@@ -17,26 +17,51 @@ export const useTheme = () => {
 };
 
 const ThemeContextProvider = ({ children }) => {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "light";
+  // El primer render (servidor y cliente) es siempre "light" para evitar
+  // diferencias de hidratación. El script de _document ya aplica .dark antes.
+  const [theme, setTheme] = useState("light");
+  const [mounted, setMounted] = useState(false);
 
-    const stored = localStorage.getItem("theme");
-    if (stored === "dark" || stored === "light") return stored;
+  useEffect(() => {
+    let stored = null;
 
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  });
+    try {
+      stored = localStorage.getItem("theme");
+    } catch (error) {
+      stored = null;
+    }
+
+    const prefersDark = window.matchMedia(
+      "(prefers-color-scheme: dark)",
+    ).matches;
+
+    const initialTheme =
+      stored === "dark" || stored === "light"
+        ? stored
+        : prefersDark
+          ? "dark"
+          : "light";
+
+    setTheme(initialTheme);
+    setMounted(true);
+  }, []);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+    setTheme((previous) => (previous === "dark" ? "light" : "dark"));
   }, []);
 
   useEffect(() => {
+    if (!mounted) return;
+
     const root = document.documentElement;
     root.classList.toggle("dark", theme === "dark");
-    localStorage.setItem("theme", theme);
-  }, [theme]);
+
+    try {
+      localStorage.setItem("theme", theme);
+    } catch (error) {
+      // El tema sigue funcionando aunque el navegador bloquee el almacenamiento.
+    }
+  }, [theme, mounted]);
 
   const value = useMemo(
     () => ({
