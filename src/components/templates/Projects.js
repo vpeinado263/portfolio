@@ -20,7 +20,7 @@ const projectsData = [
       {
         title: "Gamer Master - Diseño Final",
         description: "Versión responsive completa",
-        link: "https://tarea-7-clase-css.vercel.app/",
+        link: "https://gamer-master-knives.vercel.app/",
       },
     ],
   },
