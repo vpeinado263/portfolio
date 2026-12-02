@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import {
   FaCss3Alt,
   FaJsSquare,
+  FaBootstrap,
   FaReact,
   FaExternalLinkAlt,
 } from "react-icons/fa";
@@ -21,6 +22,21 @@ const projectsData = [
         title: "Gamer Master - Diseño Final",
         description: "Versión responsive completa",
         link: "https://gamer-master-knives.vercel.app/",
+      },
+    ],
+  },
+  {
+    category: "Bootstrap",
+    icon: <FaBootstrap />,
+    color: "#1572b6",
+    description:
+      "",
+    technologies: [],
+    projects: [
+      {
+        title: "",
+        description: "landing page",
+        link: "https://enfer-dats-bootstrap.vercel.app/",
       },
     ],
   },
