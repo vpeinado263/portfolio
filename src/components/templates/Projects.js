@@ -28,14 +28,15 @@ const projectsData = [
   {
     category: "Bootstrap",
     icon: <FaBootstrap />,
-    color: "#1572b6",
+    color: "#7952b3",
     description:
-      "",
-    technologies: [],
+      "Utilicé Bootstrap para construir interfaces responsivas con componentes reutilizables, grillas y utilidades de estilo.",
+    technologies: ["Bootstrap", "Grid", "Responsive", "Componentes"],
     projects: [
       {
-        title: "",
-        description: "landing page",
+        title: "EnferDats - Landing Page",
+        description:
+          "Landing page responsiva para la gestión de datos de enfermería",
         link: "https://enfer-dats-bootstrap.vercel.app/",
       },
     ],
