@@ -19,7 +19,7 @@ const Footer = () => {
           {/* Enlaces sociales */}
           <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6">
             <SocialLink
-              href="https://github.com/vpeinado263"
+              href="https://github.com/vpeinado263/"
               iconSrc="/github.svg"
               iconAlt="GitHub"
               iconWidth={24}
@@ -53,7 +53,7 @@ const Footer = () => {
             />
 
             <SocialLink
-              href="https://drive.google.com/file/d/1C-5VwDMs-oU2-Ah0xHupGkxTo2QPk1dN/view"
+              href="https://drive.google.com/file/d/1wm3sVY8fGI0lUPPTNN9Z5zA9Fe7wGofy/view?usp=drive_link"
               iconSrc="/file.svg"
               iconAlt="Currículum Vitae"
               iconWidth={24}
