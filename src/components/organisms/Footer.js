@@ -53,16 +53,18 @@ const Footer = () => {
             />
 
             <SocialLink
-              href="https://drive.google.com/file/d/1wm3sVY8fGI0lUPPTNN9Z5zA9Fe7wGofy/view?usp=drive_link"
+              href="https://drive.google.com/uc?export=download&id=1wm3sVY8fGI0lUPPTNN9Z5zA9Fe7wGofy"
               iconSrc="/file.svg"
-              iconAlt="Currículum Vitae"
+              iconAlt="Descargar Currículum Vitae"
               iconWidth={24}
               iconHeight={24}
               platform="cv"
               size="md"
               className="gap-1.5"
               showTooltip={true}
-              tooltipText="Ver currículum"
+              tooltipText="Descargar currículum"
+              target="_self"
+              download="CV_Victor_Peinado.pdf"
             >
               <span className="text-sm">CV</span>
             </SocialLink>

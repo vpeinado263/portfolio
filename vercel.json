@@ -2,8 +2,8 @@
   "redirects": [
     {
       "source": "/cv",
-      "destination": "/CV.pdf",
-      "permanent": true
+      "destination": "https://drive.google.com/uc?export=download&id=1wm3sVY8fGI0lUPPTNN9Z5zA9Fe7wGofy",
+      "permanent": false
     }
   ],
   "headers": [
