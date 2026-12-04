@@ -69,7 +69,7 @@ const Icon = ({
     ${onClick ? "cursor-pointer" : ""}
     ${
       onClick
-        ? "focus-visible:outline-2 focus-visible:outline-blue-400 focus-visible:outline-offset-2 focus-visible:rounded"
+        ? "focus-visible:outline-2 focus-visible:outline-cosmic-cobalt dark:focus-visible:outline-cosmic-gold focus-visible:outline-offset-2 focus-visible:rounded"
         : ""
     }
     ${className}

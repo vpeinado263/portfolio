@@ -101,8 +101,8 @@ const Projects = () => {
     >
       <motion.h1
         className="
-          mb-10 text-center font-second text-3xl text-gray-900
-          dark:text-gray-100 md:mb-14 md:text-4xl lg:text-5xl
+          text-gradient-cosmic mb-10 text-center font-second text-3xl
+          font-bold md:mb-14 md:text-4xl lg:text-5xl
         "
         variants={itemVariants}
       >
@@ -113,8 +113,10 @@ const Projects = () => {
         <motion.div
           key={catIndex}
           className="
-            mb-10 rounded-2xl border-2 bg-white p-6 transition-colors
-            duration-300 dark:bg-gray-900 md:mb-14 md:p-8 lg:p-10
+            mb-10 rounded-2xl border-2 bg-white/70 p-6 shadow-[0_30px_80px_-50px_rgba(29,78,216,0.6)]
+            backdrop-blur-md transition-all duration-300
+            hover:shadow-[0_30px_90px_-45px_rgba(29,78,216,0.8)]
+            dark:bg-cosmic-ink/50 md:mb-14 md:p-8 lg:p-10
           "
           variants={itemVariants}
           style={{ borderColor: category.color }}
@@ -144,8 +146,9 @@ const Projects = () => {
               <span
                 key={i}
                 className="
-                  rounded-full bg-gray-200 px-3 py-1 font-third text-sm
-                  text-gray-700 dark:bg-gray-800 dark:text-gray-300
+                  rounded-full bg-cosmic-cobalt/10 px-3 py-1 font-third text-sm
+                  text-cosmic-navy dark:bg-white/10
+                  dark:text-cosmic-emerald-light
                 "
               >
                 {tech}
@@ -159,9 +162,12 @@ const Projects = () => {
               <motion.div
                 key={projIndex}
                 className="
-                  overflow-hidden rounded-xl border border-gray-200 bg-gray-50
-                  transition-all duration-300 hover:border-blue-500 hover:shadow-lg
-                  dark:border-gray-700 dark:bg-gray-800 dark:hover:border-blue-400
+                  overflow-hidden rounded-xl border border-white/60 bg-white/60
+                  backdrop-blur transition-all duration-300
+                  hover:border-cosmic-cobalt/70
+                  hover:shadow-[0_18px_50px_-24px_rgba(29,78,216,0.75)]
+                  dark:border-white/10 dark:bg-white/5
+                  dark:hover:border-cosmic-gold/50
                 "
                 whileHover={{ y: -5, scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 300 }}
@@ -173,7 +179,7 @@ const Projects = () => {
                   className="
                     group block p-5 text-inherit no-underline
                     focus-visible:outline-2 focus-visible:outline-offset-2
-                    focus-visible:outline-blue-500
+                    focus-visible:outline-cosmic-cobalt dark:focus-visible:outline-cosmic-gold
                   "
                 >
                   {/* Icono del proyecto */}
@@ -199,8 +205,8 @@ const Projects = () => {
                   <span
                     className="
                       inline-flex items-center gap-2 text-sm font-medium
-                      text-blue-500 transition-all duration-200
-                      group-hover:gap-3 dark:text-blue-400
+                      text-cosmic-cobalt transition-all duration-200
+                      group-hover:gap-3 dark:text-cosmic-emerald-light
                     "
                   >
                     Ver proyecto

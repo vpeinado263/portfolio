@@ -53,8 +53,8 @@ const Insights = () => {
     >
       <motion.h1
         className="
-          mb-10 text-center font-second text-3xl text-gray-900
-          dark:text-gray-100 md:mb-14 md:text-4xl lg:text-5xl
+          text-gradient-cosmic mb-10 text-center font-second text-3xl
+          font-bold md:mb-14 md:text-4xl lg:text-5xl
         "
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -73,8 +73,8 @@ const Insights = () => {
           <motion.div
             key={catIndex}
             className="
-              h-fit rounded-2xl border border-gray-200 bg-white p-6
-              dark:border-gray-800 dark:bg-gray-900 md:p-8
+              glass-panel h-fit rounded-2xl p-6 shadow-[0_30px_80px_-55px_rgba(29,78,216,0.8)]
+              md:p-8
             "
             variants={itemVariants}
           >
@@ -99,8 +99,9 @@ const Insights = () => {
                 <span
                   key={i}
                   className="
-                    rounded-full bg-gray-200 px-3 py-1 font-third text-sm
-                    text-gray-700 dark:bg-gray-800 dark:text-gray-300
+                    rounded-full bg-cosmic-cobalt/10 px-3 py-1 font-third text-sm
+                    text-cosmic-navy dark:bg-white/10
+                    dark:text-cosmic-emerald-light
                   "
                 >
                   {tech}
@@ -120,12 +121,12 @@ const Insights = () => {
                   <motion.div
                     key={projIndex}
                     className={`
-                      rounded-xl border bg-gray-50 transition-all duration-300
-                      dark:bg-gray-800
+                      rounded-xl border bg-white/50 transition-all duration-300
+                      backdrop-blur dark:bg-white/5
                       ${
                         isExpanded
-                          ? "border-blue-500 dark:border-blue-400"
-                          : "border-transparent hover:border-blue-500 dark:hover:border-blue-400"
+                          ? "border-cosmic-cobalt dark:border-cosmic-gold"
+                          : "border-transparent hover:border-cosmic-cobalt/70 dark:hover:border-cosmic-gold/60"
                       }
                     `}
                     whileHover={{ scale: 1.01 }}
@@ -140,9 +141,9 @@ const Insights = () => {
                       aria-controls={panelId}
                       className="
                         w-full cursor-pointer rounded-xl p-4 text-left
-                        transition-colors duration-200 hover:bg-gray-100
+                        transition-colors duration-200 hover:bg-cosmic-cobalt/5
                         focus-visible:outline-2 focus-visible:outline-offset-2
-                        focus-visible:outline-blue-500 dark:hover:bg-gray-700
+                        focus-visible:outline-cosmic-cobalt dark:focus-visible:outline-cosmic-gold dark:hover:bg-white/5
                       "
                     >
                       {/* Header del proyecto */}
@@ -151,7 +152,7 @@ const Insights = () => {
                           {project.title}
                         </span>
                         <span
-                          className="text-xl font-bold text-blue-500 dark:text-blue-400 md:text-2xl"
+                          className="text-xl font-bold text-cosmic-cobalt dark:text-cosmic-gold md:text-2xl"
                           aria-hidden="true"
                         >
                           {isExpanded ? "−" : "+"}
@@ -177,15 +178,15 @@ const Insights = () => {
                           transition={{ duration: 0.3 }}
                           className="overflow-hidden"
                         >
-                          <div className="border-t border-gray-300 px-4 pt-4 pb-4 dark:border-gray-600">
+                          <div className="border-t border-cosmic-cobalt/15 px-4 pt-4 pb-4 dark:border-white/10">
                             {/* Tecnologías del proyecto */}
                             <div className="mb-4 flex flex-wrap gap-2">
                               {project.tech.map((tech, i) => (
                                 <span
                                   key={i}
                                   className="
-                                    rounded-lg bg-blue-600 px-2 py-1 text-xs
-                                    text-white dark:bg-blue-500 dark:text-white
+                                    rounded-lg bg-linear-to-r from-cosmic-cobalt
+                                    to-cosmic-emerald-deep px-2 py-1 text-xs text-white
                                   "
                                 >
                                   {tech}
@@ -199,11 +200,13 @@ const Insights = () => {
                               target="_blank"
                               rel="noopener noreferrer"
                               className="
-                                inline-flex items-center font-medium text-blue-500
-                                transition-transform duration-200 hover:translate-x-1
-                                hover:text-blue-600 focus-visible:outline-2
-                                focus-visible:outline-offset-2 focus-visible:outline-blue-500
-                                dark:text-blue-400 dark:hover:text-blue-300
+                                inline-flex items-center font-medium text-cosmic-cobalt
+                                transition-all duration-200 hover:translate-x-1
+                                hover:text-cosmic-ember focus-visible:outline-2
+                                focus-visible:outline-offset-2
+                                focus-visible:outline-cosmic-cobalt dark:focus-visible:outline-cosmic-gold
+                                dark:text-cosmic-emerald-light
+                                dark:hover:text-cosmic-gold
                               "
                             >
                               Ver proyecto →

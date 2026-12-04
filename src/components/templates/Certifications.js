@@ -72,8 +72,8 @@ const Certifications = () => {
     >
       <motion.h1
         className="
-          mb-10 text-center font-second text-3xl text-gray-900
-          dark:text-gray-100 md:mb-14 md:text-4xl lg:text-5xl
+          text-gradient-cosmic mb-10 text-center font-second text-3xl
+          font-bold md:mb-14 md:text-4xl lg:text-5xl
         "
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -95,10 +95,10 @@ const Certifications = () => {
           <motion.article
             key={index}
             className="
-              flex flex-col rounded-xl border border-gray-200 bg-white p-6
-              transition-all duration-300 hover:border-blue-500 hover:shadow-lg
-              dark:border-gray-800 dark:bg-gray-900 dark:hover:border-blue-400
-              md:p-8
+              glass-panel flex flex-col rounded-xl p-6 transition-all
+              duration-300 hover:border-cosmic-cobalt/60
+              hover:shadow-[0_20px_60px_-30px_rgba(29,78,216,0.7)]
+              dark:hover:border-cosmic-gold/50 md:p-8
             "
             variants={itemVariants}
             whileHover={{ y: -5 }}
@@ -125,11 +125,12 @@ const Certifications = () => {
                     rel="noopener noreferrer"
                     className="
                       group -mx-2 flex items-center justify-between rounded-md
-                      px-2 py-1.5 text-blue-600 transition-all duration-200
-                      hover:translate-x-1 hover:bg-gray-50 hover:text-blue-700
-                      focus-visible:outline-2 focus-visible:outline-offset-2
-                      focus-visible:outline-blue-500
-                      dark:text-blue-400 dark:hover:bg-gray-800 dark:hover:text-blue-300
+                      px-2 py-1.5 text-cosmic-cobalt transition-all duration-200
+                      hover:translate-x-1 hover:bg-cosmic-cobalt/5
+                      hover:text-cosmic-ember focus-visible:outline-2
+                      focus-visible:outline-offset-2 focus-visible:outline-cosmic-cobalt dark:focus-visible:outline-cosmic-gold
+                      dark:text-cosmic-emerald-light dark:hover:bg-white/5
+                      dark:hover:text-cosmic-gold
                     "
                   >
                     <span className="flex-1 text-sm md:text-base">

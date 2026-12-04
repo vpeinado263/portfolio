@@ -10,6 +10,20 @@
     Cantarell, sans-serif;
   --font-second: "Georgia", "Times New Roman", serif;
   --font-third: "Courier New", monospace;
+
+  /* Paleta cósmica: cobalto profundo, fuego, esmeralda y oro estelar. */
+  --color-cosmic-void: #04060f;
+  --color-cosmic-ink: #080d21;
+  --color-cosmic-navy: #0d1738;
+  --color-cosmic-cobalt: #1d4ed8;
+  --color-cosmic-cobalt-light: #60a5fa;
+  --color-cosmic-ember: #f97316;
+  --color-cosmic-ember-deep: #dc2626;
+  --color-cosmic-emerald: #10b981;
+  --color-cosmic-emerald-deep: #047857;
+  --color-cosmic-emerald-light: #6ee7b7;
+  --color-cosmic-gold: #fcd34d;
+  --color-cosmic-gold-light: #fef3c7;
 }
 
 :root {
@@ -22,24 +36,319 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    background-color: #f4f6fd;
+  }
+
+  html.dark {
+    background-color: var(--color-cosmic-void);
   }
 
   body {
-    @apply min-h-screen bg-gray-50 font-first text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100;
+    @apply min-h-screen font-first text-gray-900 antialiased dark:text-gray-100;
   }
 
   ::selection {
-    @apply bg-blue-500/20 text-blue-950 dark:text-blue-100;
+    @apply bg-cosmic-emerald/25 text-cosmic-navy dark:bg-cosmic-gold/25 dark:text-cosmic-gold-light;
   }
 
   /* El foco siempre debe ser visible, también sobre fondos claros y oscuros. */
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-blue-500 dark:outline-blue-400;
+    @apply outline-2 outline-offset-2 outline-cosmic-cobalt dark:outline-cosmic-gold;
   }
 
   /* Modo oscuro */
   .dark {
     color-scheme: dark;
+  }
+}
+
+/*
+ * Fondo global de nebulosa. Se pinta detrás de todo el contenido con z-index
+ * negativo; html aporta el color base y body queda transparente para que las
+ * capas se vean en todas las páginas.
+ */
+.cosmic-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #f4f6fd;
+  background-image:
+    radial-gradient(
+      ellipse 75% 55% at 16% 12%,
+      rgba(29, 78, 216, 0.16),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 55% 45% at 88% 16%,
+      rgba(249, 115, 22, 0.12),
+      transparent 64%
+    ),
+    radial-gradient(
+      ellipse 65% 55% at 70% 92%,
+      rgba(16, 185, 129, 0.14),
+      transparent 62%
+    ),
+    radial-gradient(circle at 50% 42%, rgba(252, 211, 77, 0.1), transparent 45%);
+}
+
+.cosmic-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background-image:
+    radial-gradient(
+      ellipse 40% 36% at 30% 34%,
+      rgba(37, 99, 235, 0.24),
+      transparent 66%
+    ),
+    radial-gradient(
+      ellipse 34% 30% at 74% 26%,
+      rgba(220, 38, 38, 0.16),
+      transparent 66%
+    ),
+    radial-gradient(
+      ellipse 40% 34% at 56% 76%,
+      rgba(16, 185, 129, 0.2),
+      transparent 66%
+    );
+  filter: blur(64px);
+  opacity: 0.85;
+  animation: nebulaDrift 28s ease-in-out infinite alternate;
+}
+
+.cosmic-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  --star-color: rgba(30, 64, 175, 0.55);
+  background-image:
+    radial-gradient(
+      1px 1px at 20px 30px,
+      var(--star-color) 50%,
+      transparent 51%
+    ),
+    radial-gradient(
+      1.4px 1.4px at 130px 90px,
+      var(--star-color) 50%,
+      transparent 51%
+    ),
+    radial-gradient(
+      1px 1px at 70px 170px,
+      var(--star-color) 50%,
+      transparent 51%
+    ),
+    radial-gradient(
+      1.2px 1.2px at 190px 40px,
+      var(--star-color) 50%,
+      transparent 51%
+    );
+  background-size:
+    220px 220px,
+    320px 320px,
+    420px 420px,
+    520px 520px;
+  opacity: 0.4;
+  animation: starDrift 120s linear infinite;
+}
+
+.dark .cosmic-backdrop {
+  background-color: var(--color-cosmic-void);
+  background-image:
+    radial-gradient(
+      ellipse 75% 55% at 14% 10%,
+      rgba(29, 78, 216, 0.52),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 52% 45% at 88% 16%,
+      rgba(249, 115, 22, 0.36),
+      transparent 64%
+    ),
+    radial-gradient(
+      ellipse 62% 55% at 68% 92%,
+      rgba(16, 185, 129, 0.32),
+      transparent 62%
+    ),
+    radial-gradient(circle at 50% 42%, rgba(252, 211, 77, 0.1), transparent 46%);
+}
+
+.dark .cosmic-backdrop::before {
+  background-image:
+    radial-gradient(
+      ellipse 40% 36% at 28% 40%,
+      rgba(37, 99, 235, 0.5),
+      transparent 66%
+    ),
+    radial-gradient(
+      ellipse 34% 30% at 76% 24%,
+      rgba(220, 38, 38, 0.38),
+      transparent 66%
+    ),
+    radial-gradient(
+      ellipse 40% 34% at 55% 78%,
+      rgba(5, 150, 105, 0.42),
+      transparent 66%
+    );
+  opacity: 1;
+}
+
+.dark .cosmic-backdrop::after {
+  --star-color: rgba(255, 255, 255, 0.9);
+  opacity: 0.75;
+}
+
+/*
+ * Estrellas fugaces: puro CSS, sobre la nebulosa y detrás del contenido.
+ * Cada estrella recorre la diagonal con su propia duración y retardo.
+ */
+.shooting-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.shooting-star {
+  --star-color: #1d4ed8;
+  --star-color-dark: #ffffff;
+  --star-head: var(--star-color);
+  --star-length: 150px;
+  --star-duration: 14s;
+  --star-delay: 0s;
+  --star-opacity: 0.9;
+
+  position: absolute;
+  width: var(--star-length);
+  height: 2px;
+  border-radius: 9999px;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--star-color) 55%,
+    var(--star-head) 100%
+  );
+  filter: drop-shadow(0 0 6px var(--star-color));
+  opacity: 0;
+  transform: rotate(135deg);
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: shootingStar var(--star-duration) linear var(--star-delay) infinite;
+}
+
+.shooting-star::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--star-head);
+  box-shadow: 0 0 8px 2px var(--star-color);
+  transform: translate(50%, -50%);
+}
+
+/* Posiciones, colores y ritmos ligeramente distintos para evitar patrones. */
+.shooting-star:nth-child(1) {
+  --star-color: #b45309;
+  --star-color-dark: #fcd34d;
+  --star-length: 170px;
+  --star-duration: 10s;
+  --star-delay: -1s;
+  top: -8%;
+  left: 70%;
+}
+
+.shooting-star:nth-child(2) {
+  --star-color: #1d4ed8;
+  --star-color-dark: #60a5fa;
+  --star-length: 120px;
+  --star-duration: 14s;
+  --star-delay: -6s;
+  --star-opacity: 0.8;
+  top: 8%;
+  left: 96%;
+}
+
+.shooting-star:nth-child(3) {
+  --star-color: #047857;
+  --star-color-dark: #6ee7b7;
+  --star-length: 200px;
+  --star-duration: 17s;
+  --star-delay: -11s;
+  --star-opacity: 0.85;
+  top: -12%;
+  left: 35%;
+}
+
+.shooting-star:nth-child(4) {
+  --star-color: #c2410c;
+  --star-color-dark: #fb923c;
+  --star-length: 140px;
+  --star-duration: 12s;
+  --star-delay: -4s;
+  --star-opacity: 0.9;
+  top: 22%;
+  left: 104%;
+}
+
+.shooting-star:nth-child(5) {
+  --star-color: #a16207;
+  --star-color-dark: #fef3c7;
+  --star-length: 150px;
+  --star-duration: 19s;
+  --star-delay: -14s;
+  --star-opacity: 0.75;
+  top: 52%;
+  left: 92%;
+}
+
+.shooting-star:nth-child(6) {
+  --star-color: #059669;
+  --star-color-dark: #34d399;
+  --star-length: 110px;
+  --star-duration: 15s;
+  --star-delay: -9s;
+  --star-opacity: 0.8;
+  top: 38%;
+  left: 88%;
+}
+
+.shooting-star:nth-child(7) {
+  --star-color: #1e40af;
+  --star-color-dark: #93c5fd;
+  --star-length: 180px;
+  --star-duration: 21s;
+  --star-delay: -17s;
+  --star-opacity: 0.7;
+  top: -15%;
+  left: 55%;
+}
+
+.shooting-star:nth-child(8) {
+  --star-color: #ea580c;
+  --star-color-dark: #f97316;
+  --star-length: 130px;
+  --star-duration: 13s;
+  --star-delay: -7s;
+  --star-opacity: 0.85;
+  top: 16%;
+  left: 80%;
+}
+
+/* La variante oscura va después para ganar a los colores por estrella. */
+.dark .shooting-star {
+  --star-color: var(--star-color-dark);
+  --star-head: #ffffff;
+}
+
+/* En pantallas pequeñas basta con seis estrellas para cuidar el rendimiento. */
+@media (max-width: 640px) {
+  .shooting-star:nth-child(n + 7) {
+    display: none;
   }
 }
 
@@ -71,6 +380,61 @@
 
   .animate-pulse-slow {
     animation: pulseSlow 3s ease-in-out infinite;
+  }
+
+  .animate-nebula {
+    animation: nebulaDrift 28s ease-in-out infinite alternate;
+  }
+
+  .animate-starfield {
+    animation: starDrift 120s linear infinite;
+  }
+
+  .animate-twinkle {
+    animation: twinkle 4s ease-in-out infinite;
+  }
+
+  .animate-orbit {
+    animation: orbit 40s linear infinite;
+  }
+
+  .animate-float {
+    animation: floatOrb 16s ease-in-out infinite;
+  }
+
+  .text-gradient-cosmic {
+    background-image: linear-gradient(
+      100deg,
+      #1e40af 0%,
+      #c2410c 46%,
+      #047857 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .dark .text-gradient-cosmic {
+    background-image: linear-gradient(
+      100deg,
+      #93c5fd 0%,
+      #fef3c7 38%,
+      #fcd34d 54%,
+      #6ee7b7 100%
+    );
+    filter: drop-shadow(0 0 24px rgba(96, 165, 250, 0.22));
+  }
+
+  .glass-panel {
+    border: 1px solid rgba(148, 163, 184, 0.38);
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .dark .glass-panel {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(8, 13, 33, 0.55);
   }
 }
 
@@ -122,8 +486,87 @@
   }
 }
 
+@keyframes nebulaDrift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(2%, 2%, 0) scale(1.08) rotate(3deg);
+  }
+  100% {
+    transform: translate3d(-1%, 3%, 0) scale(1.04) rotate(-3deg);
+  }
+}
+
+@keyframes starDrift {
+  from {
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0;
+  }
+  to {
+    background-position:
+      600px 900px,
+      -400px 600px,
+      300px -500px,
+      -500px 400px;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floatOrb {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(2%, -3%, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-2%, 2%, 0) scale(0.96);
+  }
+}
+
+@keyframes shootingStar {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(135deg);
+  }
+  6% {
+    opacity: var(--star-opacity);
+  }
+  82% {
+    opacity: var(--star-opacity);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-130vmax, 130vmax, 0) rotate(135deg);
+  }
+}
+
 /* Reducir movimiento */
 @media (prefers-reduced-motion: reduce) {
+  .shooting-stars {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {

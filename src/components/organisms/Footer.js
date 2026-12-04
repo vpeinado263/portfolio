@@ -8,9 +8,10 @@ const Footer = () => {
   return (
     <footer
       className="
-        w-full border-t border-gray-200 bg-white
-        transition-colors duration-300 dark:border-gray-800 dark:bg-gray-900
-        lg:pl-(--navbar-width) xl:pl-(--navbar-width-lg)
+        relative w-full border-t border-cosmic-cobalt/15 bg-white/70
+        backdrop-blur-xl transition-colors duration-300 dark:border-white/10
+        dark:bg-cosmic-void/60 lg:pl-(--navbar-width)
+        xl:pl-(--navbar-width-lg)
       "
     >
       <div className="mx-auto w-full max-w-7xl px-4 py-6 md:px-6 md:py-8 lg:px-8">

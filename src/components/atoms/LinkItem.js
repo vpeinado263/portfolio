@@ -47,9 +47,9 @@ const LinkItem = ({
     before:-z-10
     hover:before:opacity-100
     ${getHoverClasses()}
-    hover:text-blue-500 dark:hover:text-blue-400
+    hover:text-cosmic-cobalt dark:hover:text-cosmic-gold
     active:scale-98 active:bg-gray-100 dark:active:bg-gray-800
-    focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2
+    focus-visible:outline-2 focus-visible:outline-cosmic-cobalt dark:focus-visible:outline-cosmic-gold focus-visible:outline-offset-2
   `;
 
   const getVariantClasses = () => {
@@ -57,7 +57,7 @@ const LinkItem = ({
       return `
         ${baseClasses}
         border-l-0 border-b-2 border-transparent rounded-none px-0
-        ${isActive ? "border-b-blue-500 dark:border-b-blue-400 bg-transparent font-semibold" : ""}
+        ${isActive ? "border-b-cosmic-cobalt dark:border-b-cosmic-gold bg-transparent font-semibold" : ""}
       `;
     }
 
@@ -65,7 +65,7 @@ const LinkItem = ({
       ${baseClasses}
       ${
         isActive
-          ? "text-blue-500 dark:text-blue-400 font-semibold bg-white dark:bg-gray-900 border-l-4 border-blue-500 dark:border-blue-400 before:opacity-10"
+          ? "text-cosmic-cobalt dark:text-cosmic-gold font-semibold bg-white dark:bg-cosmic-ink border-l-4 border-cosmic-cobalt dark:border-cosmic-gold before:opacity-10"
           : ""
       }
     `;

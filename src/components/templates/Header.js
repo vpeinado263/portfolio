@@ -61,8 +61,8 @@ const Header = () => {
           transition-all duration-300 lg:hidden
           ${
             scrolled
-              ? "border-gray-200 bg-white/95 shadow-md backdrop-blur-md dark:border-gray-800 dark:bg-gray-900/95"
-              : "border-transparent bg-white dark:bg-gray-900"
+              ? "border-cosmic-cobalt/15 bg-white/80 shadow-[0_10px_40px_-24px_rgba(29,78,216,0.6)] backdrop-blur-xl dark:border-white/10 dark:bg-cosmic-void/75"
+              : "border-transparent bg-white/70 backdrop-blur-md dark:bg-cosmic-void/60"
           }
         `}
         initial={{ y: -100, opacity: 0 }}
@@ -74,10 +74,10 @@ const Header = () => {
           <Link
             href="/"
             className="
-              rounded-md font-second text-lg text-gray-900 no-underline
-              transition-colors hover:text-blue-600
-              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500
-              dark:text-gray-100 dark:hover:text-blue-400
+              text-gradient-cosmic rounded-md font-second text-lg font-semibold
+              no-underline transition-opacity hover:opacity-80
+              focus-visible:outline-2 focus-visible:outline-offset-2
+              focus-visible:outline-cosmic-cobalt dark:focus-visible:outline-cosmic-gold
             "
           >
             Victor Peinado
@@ -91,9 +91,9 @@ const Header = () => {
               aria-label={`Cambiar a modo ${isDark ? "claro" : "oscuro"}`}
               className="
                 group flex h-10 w-10 items-center justify-center rounded-full
-                transition-colors duration-200 hover:bg-gray-100
-                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500
-                dark:hover:bg-gray-800
+                transition-colors duration-200 hover:bg-cosmic-cobalt/10
+                focus-visible:outline-2 focus-visible:outline-offset-2
+                focus-visible:outline-cosmic-cobalt dark:focus-visible:outline-cosmic-gold dark:hover:bg-white/10
               "
             >
               <Image
@@ -116,9 +116,10 @@ const Header = () => {
               aria-controls="mobile-navigation"
               className="
                 flex h-10 w-10 items-center justify-center rounded-full
-                text-lg text-gray-700 transition-colors duration-200
-                hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2
-                focus-visible:outline-blue-500 dark:text-gray-300 dark:hover:bg-gray-800
+                text-lg text-cosmic-navy transition-colors duration-200
+                hover:bg-cosmic-cobalt/10 focus-visible:outline-2
+                focus-visible:outline-offset-2 focus-visible:outline-cosmic-cobalt dark:focus-visible:outline-cosmic-gold
+                dark:text-cosmic-gold-light dark:hover:bg-white/10
               "
             >
               {menuOpen ? (

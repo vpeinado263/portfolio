@@ -5,7 +5,7 @@ import { useState } from "react";
 const HobbiesData = [
   {
     category: "Tecnología",
-    color: "#58608c",
+    color: "#1d4ed8",
     items: [
       {
         name: "Herramientas de Gestión",
@@ -15,7 +15,7 @@ const HobbiesData = [
   },
   {
     category: "Salud",
-    color: "#024873",
+    color: "#0d9488",
     items: [
       {
         name: "Ciclismo",
@@ -25,7 +25,7 @@ const HobbiesData = [
   },
   {
     category: "Arte",
-    color: "#594c59",
+    color: "#f97316",
     items: [
       {
         name: "Cuchillería Artesanal",
@@ -35,7 +35,7 @@ const HobbiesData = [
   },
   {
     category: "Naturaleza",
-    color: "#2d5a27",
+    color: "#10b981",
     items: [
       {
         name: "Apicultura",
@@ -72,8 +72,8 @@ const Hobbies = () => {
     >
       <motion.h1
         className="
-          mb-10 text-center font-second text-3xl text-gray-900
-          dark:text-gray-100 md:mb-14 md:text-4xl lg:mb-16 lg:text-5xl
+          text-gradient-cosmic mb-10 text-center font-second text-3xl
+          font-bold md:mb-14 md:text-4xl lg:mb-16 lg:text-5xl
         "
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -93,8 +93,9 @@ const Hobbies = () => {
             key={index}
             className={`
               relative isolate overflow-hidden rounded-2xl border-2
-              bg-white p-6 transition-all duration-300 hover:shadow-xl
-              dark:bg-gray-900 md:p-8
+              bg-white/70 p-6 backdrop-blur-md transition-all duration-300
+              hover:shadow-[0_24px_70px_-36px_rgba(29,78,216,0.8)]
+              dark:bg-cosmic-ink/50 md:p-8
               ${activeCategory === index ? "shadow-2xl" : ""}
             `}
             variants={itemVariants}
@@ -128,9 +129,10 @@ const Hobbies = () => {
                 <motion.li
                   key={idx}
                   className="
-                    flex items-start gap-3 rounded-lg bg-gray-50 p-3
+                    flex items-start gap-3 rounded-lg bg-cosmic-cobalt/5 p-3
                     transition-all duration-200 hover:translate-x-1
-                    hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700
+                    hover:bg-cosmic-cobalt/10 dark:bg-white/5
+                    dark:hover:bg-white/10
                   "
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}

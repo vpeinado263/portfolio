@@ -52,14 +52,29 @@ const App = ({ Component, pageProps }) => {
 
       <ThemeContextProvider>
         <MotionConfig reducedMotion="user">
+          {/* Fondo cósmico compartido: nebulosa, polvo estelar y brillo. */}
+          <div className="cosmic-backdrop" aria-hidden="true">
+            {/* Estrellas fugaces animadas con CSS puro. */}
+            <div className="shooting-stars">
+              <span className="shooting-star" />
+              <span className="shooting-star" />
+              <span className="shooting-star" />
+              <span className="shooting-star" />
+              <span className="shooting-star" />
+              <span className="shooting-star" />
+              <span className="shooting-star" />
+              <span className="shooting-star" />
+            </div>
+          </div>
+
           {/* Enlace de salto global: funciona en móvil y escritorio. */}
           <a
             href="#main-content"
             className="
               sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4
-              focus:z-100 focus:rounded-md focus:bg-gray-900 focus:px-4 focus:py-2
-              focus:text-sm focus:font-medium focus:text-white focus:shadow-lg
-              dark:focus:bg-white dark:focus:text-gray-900
+              focus:z-100 focus:rounded-md focus:bg-cosmic-navy focus:px-4
+              focus:py-2 focus:text-sm focus:font-medium focus:text-cosmic-gold-light
+              focus:shadow-lg dark:focus:bg-cosmic-gold dark:focus:text-cosmic-void
             "
           >
             Saltar al contenido principal

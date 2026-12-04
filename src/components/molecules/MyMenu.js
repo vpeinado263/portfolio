@@ -40,7 +40,7 @@ const MyMenu = ({ mobile = false, open = false, onClose }) => {
         {open && (
           <motion.div
             key="mobile-menu-backdrop"
-            className="fixed inset-0 z-1001 bg-gray-950/50 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-1001 bg-cosmic-void/60 backdrop-blur-md lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -59,8 +59,9 @@ const MyMenu = ({ mobile = false, open = false, onClose }) => {
             aria-label="Menú de navegación"
             className="
               fixed top-0 right-0 z-1002 h-dvh w-72 max-w-[85vw]
-              overflow-y-auto border-l border-gray-200 bg-white p-6 pr-5
-              shadow-2xl dark:border-gray-800 dark:bg-gray-900 lg:hidden
+              overflow-y-auto border-l border-white/50 bg-white/85 p-6 pr-5
+              shadow-[0_0_80px_-20px_rgba(29,78,216,0.55)] backdrop-blur-xl
+              dark:border-white/10 dark:bg-cosmic-void/90 lg:hidden
             "
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
@@ -72,10 +73,12 @@ const MyMenu = ({ mobile = false, open = false, onClose }) => {
               autoFocus
               className="
                 absolute top-4 right-4 flex h-10 w-10 items-center justify-center
-                rounded-full border border-gray-200 bg-gray-100 text-lg text-gray-700
-                transition-all duration-200 hover:rotate-90 hover:bg-gray-200
-                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500
-                dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700
+                rounded-full border border-cosmic-cobalt/20 bg-white/70 text-lg
+                text-cosmic-navy transition-all duration-200 hover:rotate-90
+                hover:border-cosmic-emerald/40 hover:bg-white
+                focus-visible:outline-2 focus-visible:outline-offset-2
+                focus-visible:outline-cosmic-cobalt dark:focus-visible:outline-cosmic-gold dark:border-white/10
+                dark:bg-white/5 dark:text-cosmic-gold-light dark:hover:bg-white/10
               "
               onClick={onClose}
               aria-label="Cerrar menú"
@@ -89,11 +92,11 @@ const MyMenu = ({ mobile = false, open = false, onClose }) => {
                   key={group.title}
                   className={
                     groupIndex > 0
-                      ? "mt-6 border-t border-gray-200 pt-4 dark:border-gray-800"
+                      ? "mt-6 border-t border-cosmic-cobalt/15 pt-4 dark:border-white/10"
                       : ""
                   }
                 >
-                  <p className="mb-2 px-4 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                  <p className="mb-2 px-4 text-xs uppercase tracking-wider text-cosmic-cobalt dark:text-cosmic-emerald-light">
                     {group.title}
                   </p>
                   <ul className="flex list-none flex-col gap-1 p-0">
@@ -110,11 +113,11 @@ const MyMenu = ({ mobile = false, open = false, onClose }) => {
                               flex items-center rounded-lg px-4 py-2.5
                               text-base font-medium no-underline transition-all duration-200
                               focus-visible:outline-2 focus-visible:outline-offset-2
-                              focus-visible:outline-blue-500
+                              focus-visible:outline-cosmic-cobalt dark:focus-visible:outline-cosmic-gold
                               ${
                                 active
-                                  ? "bg-blue-500 text-white shadow-sm"
-                                  : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+                                  ? "bg-linear-to-r from-cosmic-cobalt via-cosmic-cobalt to-cosmic-emerald-deep text-white shadow-[0_10px_30px_-12px_rgba(29,78,216,0.9)]"
+                                  : "text-gray-700 hover:bg-cosmic-cobalt/10 dark:text-gray-200 dark:hover:bg-white/10"
                               }
                             `}
                           >
@@ -147,11 +150,11 @@ const MyMenu = ({ mobile = false, open = false, onClose }) => {
               key={group.title}
               className={
                 groupIndex > 0
-                  ? "mt-6 border-t border-gray-200 pt-4 dark:border-gray-800"
+                  ? "mt-6 border-t border-cosmic-cobalt/15 pt-4 dark:border-white/10"
                   : ""
               }
             >
-              <p className="mb-2 px-3 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
+              <p className="mb-2 px-3 text-xs uppercase tracking-wider text-cosmic-cobalt dark:text-cosmic-emerald-light">
                 {group.title}
               </p>
               <ul className="flex list-none flex-col gap-1 p-0">
@@ -167,18 +170,18 @@ const MyMenu = ({ mobile = false, open = false, onClose }) => {
                           mx-2 flex items-center rounded-lg px-4 py-2.5
                           text-sm font-medium no-underline transition-all duration-200
                           focus-visible:outline-2 focus-visible:outline-offset-2
-                          focus-visible:outline-blue-500
+                          focus-visible:outline-cosmic-cobalt dark:focus-visible:outline-cosmic-gold
                           ${
                             active
-                              ? "bg-blue-500 text-white shadow-md"
-                              : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+                              ? "bg-linear-to-r from-cosmic-cobalt via-cosmic-cobalt to-cosmic-emerald-deep text-white shadow-[0_10px_30px_-12px_rgba(29,78,216,0.9)]"
+                              : "text-gray-700 hover:bg-cosmic-cobalt/10 dark:text-gray-200 dark:hover:bg-white/10"
                           }
                         `}
                       >
                         <span>{item.label}</span>
                         {active && (
                           <motion.span
-                            className="ml-auto h-1.5 w-1.5 rounded-full bg-white"
+                            className="ml-auto h-1.5 w-1.5 rounded-full bg-cosmic-gold"
                             layoutId="activeIndicator"
                           />
                         )}

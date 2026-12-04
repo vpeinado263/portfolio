@@ -79,7 +79,7 @@ const WhatsappLink = ({
     relative inline-block cursor-pointer overflow-hidden rounded-full
     bg-transparent no-underline transition-all duration-300 ease-in-out
     active:scale-95 active:opacity-80
-    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cosmic-cobalt dark:focus-visible:outline-cosmic-gold
     ${showGlow ? glowClasses[glowIntensity] : ""}
     ${className}
   `;
@@ -134,10 +134,11 @@ const WhatsappLink = ({
           animate={{ opacity: 1, y: 0 }}
           className="
             absolute -top-10 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap
-            rounded-lg bg-gray-900 px-3 py-1 text-sm text-white shadow-lg
-            after:absolute after:top-full after:left-1/2 after:-translate-x-1/2
-            after:border-4 after:border-transparent after:border-t-gray-900
-            dark:bg-gray-700 dark:after:border-t-gray-700
+            rounded-lg bg-cosmic-navy px-3 py-1 text-sm text-cosmic-gold-light
+            shadow-lg after:absolute after:top-full after:left-1/2
+            after:-translate-x-1/2 after:border-4 after:border-transparent
+            after:border-t-cosmic-navy dark:bg-cosmic-gold dark:text-cosmic-void
+            dark:after:border-t-cosmic-gold
           "
         >
           {tooltipText}

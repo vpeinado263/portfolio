@@ -40,7 +40,7 @@ const LinkText = ({
   const colorClasses =
     {
       primary:
-        "text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300",
+        "text-cosmic-cobalt dark:text-cosmic-cobalt-light hover:text-cosmic-ember dark:hover:text-cosmic-gold",
       secondary:
         "text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300",
       gray: "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white",
@@ -60,7 +60,7 @@ const LinkText = ({
     cursor-pointer no-underline
     transition-all duration-200 ease-in-out
     font-first
-    focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2 focus-visible:rounded
+    focus-visible:outline-2 focus-visible:outline-cosmic-cobalt dark:focus-visible:outline-cosmic-gold focus-visible:outline-offset-2 focus-visible:rounded
     ${disabled ? "pointer-events-none cursor-not-allowed opacity-50" : ""}
     ${colorClasses}
     ${underlineClasses}
@@ -73,11 +73,11 @@ const LinkText = ({
 
       case "buttonLike":
         return `
-          bg-white dark:bg-gray-800
+          bg-white/70 dark:bg-white/5
           px-4 py-2 md:px-3 md:py-1.5
-          rounded-full border border-gray-200 dark:border-gray-700
-          hover:bg-gray-50 dark:hover:bg-gray-700
-          hover:border-blue-500 dark:hover:border-blue-400
+          rounded-full border border-cosmic-cobalt/20 dark:border-white/10
+          hover:bg-white dark:hover:bg-white/10
+          hover:border-cosmic-ember/60 dark:hover:border-cosmic-gold/50
           shadow-sm hover:shadow
         `;
 

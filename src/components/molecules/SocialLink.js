@@ -79,13 +79,13 @@ const SocialLink = ({
     inline-flex items-center ${isIconOnly ? sizeClasses.iconOnly : sizeClasses.container}
     ${variantClasses}
     no-underline
-    border border-gray-200 bg-white text-gray-700
+    border border-cosmic-cobalt/20 bg-white/70 text-gray-700 backdrop-blur
     transition-all duration-200 ease-in-out
     hover:-translate-y-0.5 hover:shadow-md
     ${platformColor ? platformColor.hover : "hover:bg-gray-100"}
     ${platformColor ? "hover:text-white" : ""}
-    dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300
-    ${platformColor ? "" : "dark:hover:bg-gray-800"}
+    dark:border-white/10 dark:bg-white/5 dark:text-gray-300
+    ${platformColor ? "" : "dark:hover:bg-white/10"}
     relative
     ${className}
   `;
@@ -131,8 +131,9 @@ const SocialLink = ({
           animate={{ opacity: 1, scale: 1 }}
           className={`
             pointer-events-none absolute z-50 ${tooltipClasses}
-            whitespace-nowrap rounded bg-gray-900 px-2 py-1 text-xs text-white
-            shadow-lg dark:bg-gray-700
+            whitespace-nowrap rounded bg-cosmic-navy px-2 py-1 text-xs
+            text-cosmic-gold-light shadow-lg dark:bg-cosmic-gold
+            dark:text-cosmic-void
           `}
         >
           {tooltipLabel}

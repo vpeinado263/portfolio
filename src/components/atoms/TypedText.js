@@ -25,9 +25,9 @@ const TypedText = forwardRef(
             ref={ref}
             aria-label={text}
             className="
-              inline-block min-h-12 max-w-full wrap-break-word font-second
-              text-2xl leading-tight text-gray-900 sm:text-3xl md:min-h-16
-              md:text-4xl lg:text-5xl dark:text-gray-100
+              text-gradient-cosmic inline-block min-h-12 max-w-full
+              wrap-break-word pb-2 font-second text-2xl leading-tight
+              sm:text-3xl md:min-h-16 md:text-4xl lg:text-5xl
             "
           >
             <span aria-hidden="true">{text}</span>
@@ -36,8 +36,10 @@ const TypedText = forwardRef(
                 aria-hidden="true"
                 className={`
                   ml-1 inline-block h-[0.9em] w-0.75 rounded-full
-                  bg-blue-500 align-[-0.05em] transition-opacity duration-150
-                  dark:bg-blue-400 ${cursorVisible ? "opacity-100" : "opacity-0"}
+                  bg-linear-to-b from-cosmic-gold via-cosmic-ember
+                  to-cosmic-emerald align-[-0.05em] shadow-[0_0_14px_rgba(249,115,22,0.7)]
+                  transition-opacity duration-150
+                  ${cursorVisible ? "opacity-100" : "opacity-0"}
                 `}
               />
             )}
@@ -47,9 +49,10 @@ const TypedText = forwardRef(
           {subtitle && (
             <p
               className="
-                mt-4 border-t border-gray-200 pt-4 font-third text-sm
-                uppercase tracking-wider text-gray-600 dark:border-gray-800
-                dark:text-gray-400 md:text-base
+                mt-4 border-t border-cosmic-cobalt/20 pt-4 font-third text-sm
+                uppercase tracking-[0.22em] text-cosmic-cobalt
+                dark:border-cosmic-gold/20 dark:text-cosmic-emerald-light
+                md:text-base
               "
             >
               {subtitle}

@@ -29,11 +29,12 @@ const About = ({
     >
       <h1
         className="
-          relative mb-8 inline-block font-second text-3xl font-bold
-          text-gray-900 dark:text-white md:text-4xl lg:text-5xl
-          after:absolute after:bottom-0 after:left-0 after:h-1 after:w-1/2
-          after:rounded after:bg-blue-500 after:content-['']
-          dark:after:bg-blue-400
+          text-gradient-cosmic relative mb-8 inline-block font-second text-3xl
+          font-bold after:absolute after:bottom-0 after:left-0 after:h-1
+          after:w-1/2 after:rounded after:bg-linear-to-r
+          after:from-cosmic-cobalt after:via-cosmic-ember after:to-cosmic-emerald
+          after:content-[''] after:shadow-[0_0_16px_rgba(249,115,22,0.45)]
+          md:text-4xl lg:text-5xl
         "
       >
         {title}
