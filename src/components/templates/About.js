@@ -7,7 +7,7 @@ const About = ({
   showEllipsis = false,
 }) => {
   const defaultParagraphs = [
-    "Este portfolio muestra proyectos y herramientas orientadas a la organización de información y mejora de procesos mediante tecnología.",
+    "Este portfolio muestra proyectos y herramientas orientadas a la organización de información y mejora de procesos mediante tecnología. Profesional con formación en Enfermería y orientación hacia el desarrollo de software. Cuento con formación en Desarrollo Web Full Stack y experiencia en proyectos propios utilizando JavaScript, React, Next.js, Node.js, MongoDB y PostgreSQL. He complementado mi formación con capacitaciones en desarrollo de software, tecnologías biomédicas y análisis de bases de datos. Me interesa el desarrollo de aplicaciones web, la resolución de problemas mediante programación y la creación de soluciones tecnológicas. Busco incorporarme a equipos de desarrollo y continuar creciendo profesionalmente dentro del sector IT. ",
   ];
 
   const contentParagraphs =
