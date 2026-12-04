@@ -22,6 +22,13 @@ const ProjectData = [
         link: "https://8va-tarea-react-next-js.vercel.app/",
         tech: ["React", "Hooks"],
       },
+      {
+        title: "Emulador de bomba de infusión",
+        description:
+          "Proyecto educativo para el uso de una bomba de infusión de medicamentos",
+        link: "https://emulador-bomba-infusion-frontend.vercel.app/",
+        tech: ["React", "Next.js"],
+      },
     ],
   },
 ];
