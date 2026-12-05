@@ -9,7 +9,7 @@ import {
   FaExternalLinkAlt,
 } from "react-icons/fa";
 
-const projectsData = [
+const defaultProjectsData = [
   {
     category: "Explorando CSS",
     icon: <FaCss3Alt />,
@@ -73,7 +73,7 @@ const projectsData = [
   },
 ];
 
-const Projects = () => {
+const Projects = ({ projectsData = defaultProjectsData }) => {
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
