@@ -34,7 +34,7 @@ const Navbar = () => {
           Victor Peinado
         </p>
         <p className="mt-1 text-xs uppercase tracking-[0.2em] text-cosmic-cobalt dark:text-cosmic-emerald-light">
-          Desarrollador Web
+          Desarrollador 
         </p>
       </div>
 

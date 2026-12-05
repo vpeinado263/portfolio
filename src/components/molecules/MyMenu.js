@@ -18,8 +18,12 @@ const MyMenu = ({ mobile = false, open = false, onClose }) => {
       items: [
         { path: "/projects", label: "Proyectos" },
         { path: "/insights", label: "Insights" },
-        { path: "/certifications", label: "Certificaciones" },
+        { path: "/collaborative-projects", label: "Proyectos colaborativos" },
       ],
+    },
+    {
+      title: "Formación",
+      items: [{ path: "/certifications", label: "Certificaciones" }],
     },
     {
       title: "Personal",
