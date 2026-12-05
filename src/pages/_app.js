@@ -10,7 +10,7 @@ const App = ({ Component, pageProps }) => {
   return (
     <>
       <DefaultSeo
-        title="Desarrollador Web"
+        title="Desarrollador"
         titleTemplate="%s | Victor Peinado"
         description="Portfolio de Victor Peinado. Explora mis proyectos y habilidades."
         openGraph={{

@@ -211,7 +211,7 @@ export default function Home() {
           <TypingEffect
             text="Hola, soy Victor Peinado"
             typingSpeed={75}
-            subtitle="Desarrollador Web · Enfermero · Creativo"
+            subtitle="Desarrollador · Enfermero · Creativo"
           />
 
           <div className="mt-2 flex flex-col items-center justify-center gap-3 sm:flex-row">
