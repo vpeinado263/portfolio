@@ -8,6 +8,7 @@ import {
   FaReact,
   FaExternalLinkAlt,
 } from "react-icons/fa";
+import { SiTypescript } from "react-icons/si";
 
 const defaultProjectsData = [
   {
@@ -68,6 +69,29 @@ const defaultProjectsData = [
         title: "Infinito JG",
         description: "Scroll infinito con imágenes",
         link: "https://infinito-jg.vercel.app/",
+      },
+    ],
+  },
+  {
+    category: "Next.js & TypeScript",
+    icon: <SiTypescript />,
+    color: "#3178C6",
+    description:
+      "Experiencia narrativa interactiva de terror psicológico (inspirada en Silent Hill), síntesis de audio y efectos visuales generativos.",
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "CSS3 Keyframes",
+      "HTML5 Canvas",
+      "Web Audio API",
+    ],
+    projects: [
+      {
+        title: "El Misterio de GNU Health",
+        description: "Terror",
+        link: "https://misterio-eight.vercel.app",
       },
     ],
   },
