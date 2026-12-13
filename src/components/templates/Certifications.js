@@ -9,7 +9,7 @@ const CertificationsData = [
     projects: [
       {
         title: "Enfermero Profesional",
-        link: "https://drive.google.com/file/d/1GFlih2E9Xx7TDBIcQhP3e5DlBvQ3DQPC/view?usp=drive_link",
+        link: "https://drive.google.com/file/d/1GFlih2E9Xx7TDBIcQhP3e5DlBvQ3DQPC/view",
         date: "2019",
       },
     ],
