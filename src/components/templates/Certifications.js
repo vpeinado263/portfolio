@@ -30,16 +30,12 @@ const CertificationsData = [
     institution: "IPAP - Instituto Provincial de Administración Pública",
     projects: [
       {
+        title: "Analista de Bases de Datos",
+        link: "https://drive.google.com/file/d/1JpQjXFsBFqSP3BYivaRLdnCw8A9lrvnq/view",
+      },
+      {
         title: "Ley 9003. Agilidad en la Gestión",
         link: "https://drive.google.com/file/d/16s4Iyue2CgE6s4g395XS5qMM56WwtZh7/view",
-      },
-      {
-        title: "Educación Financiera y Finanzas Personales",
-        link: "https://drive.google.com/file/d/14PG1qQg321lY_h4xiQ0G5aMcEPZGfD9c/view",
-      },
-      {
-        title: "Planilla de Cálculo Avanzado",
-        link: "https://drive.google.com/file/d/1oC1z8JyFqBHzI5g08Ab6ClPVD6LAeCdZ/view",
       },
     ],
   },
