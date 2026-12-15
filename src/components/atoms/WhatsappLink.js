@@ -9,7 +9,7 @@ const WhatsappLink = ({
   src,
   alt = "WhatsApp",
   phoneNumber,
-  message = "Hola, vi tu portfolio y me gustaría contactarte",
+  message = "Hola Víctor, vi tu web y quiero consultar. ¿Me das más info?",
   width = 34,
   height = 34,
   showGlow = true,

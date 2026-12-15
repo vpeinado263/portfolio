@@ -188,30 +188,11 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
         >
-          <span
-            className="
-              mb-2 inline-flex items-center gap-2 rounded-full border
-              border-cosmic-cobalt/25 bg-white/70 px-4 py-1.5 font-third
-              text-[0.7rem] font-medium tracking-[0.22em] text-cosmic-navy
-              uppercase shadow-[0_10px_40px_-20px_rgba(29,78,216,0.7)]
-              backdrop-blur dark:border-cosmic-gold/25 dark:bg-white/5
-              dark:text-cosmic-gold-light
-            "
-          >
-            <span
-              className="
-                h-1.5 w-1.5 rounded-full bg-cosmic-emerald
-                shadow-[0_0_10px_2px_rgba(16,185,129,0.7)]
-              "
-              aria-hidden="true"
-            />
-            Portfolio personal
-          </span>
 
           <TypingEffect
             text="Hola, soy Victor Peinado"
             typingSpeed={75}
-            subtitle="Desarrollador · Enfermero · Creativo"
+            subtitle=" Nurse Dev • Salud & Tecnología"
           />
 
           <div className="mt-2 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -228,31 +209,15 @@ export default function Home() {
                 focus-visible:outline-cosmic-cobalt dark:focus-visible:outline-cosmic-gold
               "
             >
-              Explorar proyectos
+              Explorar mis proyectos
               <span
                 aria-hidden="true"
                 className="transition-transform duration-300 group-hover:translate-x-1"
               >
-                →
+                
               </span>
             </Link>
 
-            <Link
-              href="/about"
-              className="
-                inline-flex items-center justify-center rounded-full border
-                border-cosmic-cobalt/25 bg-white/60 px-6 py-3 text-sm
-                font-semibold text-cosmic-navy no-underline backdrop-blur
-                transition-all duration-300 hover:-translate-y-0.5
-                hover:border-cosmic-ember/50 hover:bg-white
-                focus-visible:outline-2 focus-visible:outline-offset-2
-                focus-visible:outline-cosmic-cobalt dark:focus-visible:outline-cosmic-gold dark:border-cosmic-gold/25
-                dark:bg-white/5 dark:text-cosmic-gold-light
-                dark:hover:border-cosmic-gold/60 dark:hover:bg-white/10
-              "
-            >
-              Conóceme
-            </Link>
           </div>
         </motion.div>
       </main>

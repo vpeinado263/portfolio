@@ -14,11 +14,11 @@ const MyMenu = ({ mobile = false, open = false, onClose }) => {
       ],
     },
     {
-      title: "Trabajo",
+      title: "Proyectos",
       items: [
-        { path: "/projects", label: "Proyectos" },
+        { path: "/projects", label: "Stack" },
         { path: "/insights", label: "Insights" },
-        { path: "/collaborative-projects", label: "Proyectos colaborativos" },
+        { path: "/collaborative-projects", label: "Colaborativos" },
       ],
     },
     {

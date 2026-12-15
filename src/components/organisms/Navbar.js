@@ -30,12 +30,18 @@ const Navbar = () => {
 
       {/* Identidad */}
       <div className="mb-6 px-3">
-        <p className="text-gradient-cosmic font-second text-xl font-semibold">
-          Victor Peinado
-        </p>
-        <p className="mt-1 text-xs uppercase tracking-[0.2em] text-cosmic-cobalt dark:text-cosmic-emerald-light">
-          Desarrollador 
-        </p>
+        <span
+            className="
+              mb-2 inline-flex items-center gap-2 rounded-full border
+              border-cosmic-cobalt/25 bg-white/70 px-4 py-1.5 font-third
+              text-[0.7rem] font-medium tracking-[0.22em] text-cosmic-navy
+              uppercase shadow-[0_10px_40px_-20px_rgba(29,78,216,0.7)]
+              backdrop-blur dark:border-cosmic-gold/25 dark:bg-white/5
+              dark:text-cosmic-gold-light
+            "
+          >
+            Portfolio personal
+          </span>
       </div>
 
       {/* Navegación con scroll propio */}
