@@ -1,15 +1,15 @@
 // next-seo.config.js
 const nextSeoConfig = {
-  title: "Mi Portafolio",
+  title: "Peinado Victor Hugo",
   description: "Portafolio profesional desarrollado con Next.js y Tailwind CSS",
   openGraph: {
     type: "website",
     locale: "es_ES",
-    url: "https://tu-dominio.com",
-    siteName: "Mi Portafolio",
+    url: "https://my-portfolio-victor-nu.vercel.app/",
+    siteName: "Peinado Victor Hugo",
   },
-  twitter: {
-    handle: "@tu_usuario",
+  x: {
+    handle: "@vpeinado263",
     site: "@tu_usuario",
     cardType: "summary_large_image",
   },
