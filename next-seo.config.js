@@ -1,16 +1,20 @@
 // next-seo.config.js
 const nextSeoConfig = {
-  title: "Peinado Victor Hugo",
-  description: "Portafolio profesional desarrollado con Next.js y Tailwind CSS",
+  title: "Víctor Hugo Peinado | Portfolio Profesional",
+
+  description: "Portafolio profesional de Víctor Hugo Peinado. Desarrollo web, bases de datos y proyectos tecnológicos.",
   openGraph: {
     type: "website",
-    locale: "es_ES",
+    locale: "es_AR",
     url: "https://my-portfolio-victor-nu.vercel.app/",
-    siteName: "Peinado Victor Hugo",
+    siteName: "Victor Hugo Peinado",
+    title: "Víctor Hugo Peinado | Portfolio Profesional",
+    description:
+      "Desarrollo web, bases de datos y tecnología aplicada a proyectos.",
   },
-  x: {
+  twitter: {
     handle: "@vpeinado263",
-    site: "@tu_usuario",
+    site: "@vpeinado263",
     cardType: "summary_large_image",
   },
 };
