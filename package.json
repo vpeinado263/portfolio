@@ -14,6 +14,8 @@
     "lint": "next lint src"
   },
   "dependencies": {
+    "embla-carousel-auto-height": "^8.6.0",
+    "embla-carousel-react": "^8.6.0",
     "framer-motion": "^11.11.17",
     "gsap": "^3.12.5",
     "next": "^16.1.0",
