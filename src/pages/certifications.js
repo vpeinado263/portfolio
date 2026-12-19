@@ -6,7 +6,7 @@ import Footer from "@/components/organisms/Footer";
 const CertificationsPage = () => {
   return (
     <>
-      <NextSeo title="Certificaciones" />
+      <NextSeo title="Formación y certificaciones" />
       <main
         id="main-content"
         tabIndex={-1}

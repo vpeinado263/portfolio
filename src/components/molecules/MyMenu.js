@@ -22,8 +22,10 @@ const MyMenu = ({ mobile = false, open = false, onClose }) => {
       ],
     },
     {
-      title: "Formación",
-      items: [{ path: "/certifications", label: "Certificaciones" }],
+      title: "Trayectoria",
+      items: [
+        { path: "/certifications", label: "Formación y certificaciones" },
+      ],
     },
     {
       title: "Personal",
